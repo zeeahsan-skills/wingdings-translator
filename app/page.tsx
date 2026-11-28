@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { Fragment } from "react";
 import Link from "next/link";
 import TranslatorSection from "@/components/TranslatorSection";
 import FontCompare from "@/components/FontCompare";
@@ -42,8 +43,9 @@ export default function Home() {
             aria-label="Wingdings Translator"
           >
             {"Wingdings Translator".split(" ").map((word, wi) => (
-              <span key={wi} className="inline-block whitespace-nowrap">
-                {word.split("").map((ch, i) => {
+              <Fragment key={wi}>
+                <span className="inline-block whitespace-nowrap">
+                  {word.split("").map((ch, i) => {
                   const idx = wi === 0 ? i : "Wingdings".length + 1 + i;
                   return (
                     <span
@@ -60,9 +62,10 @@ export default function Home() {
                       {ch}
                     </span>
                   );
-                })}
-                {wi === 0 && " "}
-              </span>
+                  })}
+                </span>
+                {wi === 0 ? " " : null}
+              </Fragment>
             ))}
           </h1>
           <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-zinc-400">

@@ -370,6 +370,20 @@ body {
   font-weight: 700;
 }
 
+/* ---- Global keyboard focus ----
+   One clear, consistent focus indicator for every interactive element.
+   :focus-visible only triggers for keyboard/assistive navigation, so mouse
+   users see no change. This rule is unlayered on purpose (like the light
+   theme overrides below): it must win over per-element `focus:outline-none`
+   utilities so no control is ever left without a visible focus state. */
+:focus-visible {
+  outline: 2px solid #818cf8; /* indigo-400 — visible on the dark theme */
+  outline-offset: 2px;
+}
+[data-theme="light"] :focus-visible {
+  outline-color: #4f46e5; /* indigo-600 — visible on white */
+}
+
 /* ---- Render containment (mobile performance) ----
    Heavy below-the-fold blocks stay in the server-rendered HTML (SEO and
    no-JS behaviour unchanged) but the browser skips their layout/paint work

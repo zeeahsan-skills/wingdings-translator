@@ -8,9 +8,9 @@ import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
 import WebAppJsonLd from "@/components/WebAppJsonLd";
 
 export const metadata: Metadata = {
-  title: "Wingdings Image Translator — Decode Wingdings from an Image",
+  title: "Wingdings Image Translator",
   description:
-    "Free Wingdings translator from image: upload a screenshot or photo of Wingdings symbols and decode it back to English. Private — the image never leaves your browser.",
+    "Free Wingdings image translator: upload or paste a picture of Wingdings symbols and decode it back to English. Private — decoding happens in your browser.",
   alternates: { canonical: "/wingdings-image-translator" },
   openGraph: pageOpenGraph("/wingdings-image-translator"),
 };
