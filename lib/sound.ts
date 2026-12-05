@@ -103,6 +103,29 @@ export function playClick(): void {
   tone(620, 0, 0.07, 0.06, "triangle");
 }
 
+let globalClicksWired = false;
+
+/**
+ * Wire ONE window-level click listener so that, while sound is ON, a click
+ * anywhere on the site plays the soft tick — including plain content that has
+ * no control of its own (text, cards, empty areas, content links).
+ *
+ * No double sounds: controls that already play a sound run their React
+ * handler BEFORE this listener sees the event (React handlers fire during
+ * the bubble pass at the app root; this listener sits on window, later in
+ * the same pass), and the shared gate then suppresses this second sound.
+ * Only primary-button clicks count; when sound is OFF, playClick stays
+ * silent, so this listener changes nothing.
+ */
+export function enableGlobalClicks(): void {
+  if (globalClicksWired || typeof window === "undefined") return;
+  globalClicksWired = true;
+  window.addEventListener("click", (e) => {
+    if (e.button !== 0) return;
+    playClick();
+  });
+}
+
 /** Gentle two-note confirmation — successful copy actions only. */
 export function playConfirm(): void {
   if (!gate()) return;
