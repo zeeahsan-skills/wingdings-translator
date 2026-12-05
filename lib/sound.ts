@@ -1,0 +1,111 @@
+/**
+ * Optional UI sound engine — the ONLY place audio logic lives.
+ *
+ * Sounds are synthesized live with WebAudio (a soft tick for clicks, a gentle
+ * two-note chime for successful copies), so there are no audio files to
+ * download and no dependencies. Sound is OFF by default; the visitor's choice
+ * persists in localStorage under "wt-sound".
+ *
+ * Safety rules:
+ * - The AudioContext is created/resumed only inside a user-gesture handler
+ *   (browser autoplay policy), never on page load.
+ * - Every entry point is wrapped so an audio failure can never break the UI.
+ * - An 80 ms gate prevents overlapping or duplicate playback (e.g. a control
+ *   that fires two handlers for one tap).
+ */
+
+const STORAGE_KEY = "wt-sound";
+const GATE_MS = 80;
+
+type Listener = (enabled: boolean) => void;
+
+let enabledCache: boolean | null = null;
+let audioCtx: AudioContext | null = null;
+let lastPlayAt = 0;
+const listeners = new Set<Listener>();
+
+export function isSoundEnabled(): boolean {
+  if (enabledCache !== null) return enabledCache;
+  try {
+    enabledCache = localStorage.getItem(STORAGE_KEY) === "on";
+  } catch {
+    enabledCache = false; // private mode etc. — default stays OFF
+  }
+  return enabledCache;
+}
+
+export function setSoundEnabled(on: boolean): void {
+  enabledCache = on;
+  try {
+    localStorage.setItem(STORAGE_KEY, on ? "on" : "off");
+  } catch {
+    /* private mode — the choice just won't persist */
+  }
+  listeners.forEach((l) => l(on));
+}
+
+/** Subscribe to on/off changes (used by the header toggle). Returns an unsubscribe function. */
+export function subscribeSound(listener: Listener): () => void {
+  listeners.add(listener);
+  return () => {
+    listeners.delete(listener);
+  };
+}
+
+function ensureContext(): AudioContext | null {
+  try {
+    if (!audioCtx) {
+      const AC =
+        window.AudioContext ??
+        (window as unknown as { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+      if (!AC) return null;
+      audioCtx = new AC();
+    }
+    if (audioCtx.state === "suspended") void audioCtx.resume();
+    return audioCtx;
+  } catch {
+    return null;
+  }
+}
+
+function tone(freq: number, startOffset: number, duration: number, peak: number, type: OscillatorType): void {
+  const ac = ensureContext();
+  if (!ac) return;
+  try {
+    const t0 = ac.currentTime + startOffset;
+    const osc = ac.createOscillator();
+    const gain = ac.createGain();
+    osc.type = type;
+    osc.frequency.setValueAtTime(freq, t0);
+    gain.gain.setValueAtTime(0, t0);
+    gain.gain.linearRampToValueAtTime(peak, t0 + 0.008);
+    gain.gain.exponentialRampToValueAtTime(0.0001, t0 + duration);
+    osc.connect(gain);
+    gain.connect(ac.destination);
+    osc.start(t0);
+    osc.stop(t0 + duration + 0.05);
+  } catch {
+    /* audio unavailable — stay silent */
+  }
+}
+
+function gate(): boolean {
+  if (!isSoundEnabled()) return false;
+  const now = performance.now();
+  if (now - lastPlayAt < GATE_MS) return false;
+  lastPlayAt = now;
+  return true;
+}
+
+/** Short, soft tick for ordinary button/control clicks. */
+export function playClick(): void {
+  if (!gate()) return;
+  tone(620, 0, 0.07, 0.06, "triangle");
+}
+
+/** Gentle two-note confirmation — successful copy actions only. */
+export function playConfirm(): void {
+  if (!gate()) return;
+  tone(740, 0, 0.08, 0.05, "sine");
+  tone(988, 0.07, 0.11, 0.045, "sine");
+}

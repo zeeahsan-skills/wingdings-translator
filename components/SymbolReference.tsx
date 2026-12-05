@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import { ALL_TAGGED, VARIANTS, type VariantId } from "@/lib/wingdings-maps";
 import { copyText } from "@/lib/clipboard";
+import { playClick, playConfirm } from "@/lib/sound";
 
 type Filter = VariantId | "all";
 
@@ -43,6 +44,7 @@ export default function SymbolReference({ defaultFilter = "all" }: { defaultFilt
   async function handleCopy(key: string, symbol: string) {
     const ok = await copyText(symbol);
     if (ok) {
+      playConfirm();
       setCopiedKey(key);
       window.setTimeout(() => setCopiedKey(null), 1300);
     }
@@ -71,7 +73,7 @@ export default function SymbolReference({ defaultFilter = "all" }: { defaultFilt
           <select
             id="symbol-filter"
             value={filter}
-            onChange={(e) => setFilter(e.target.value as Filter)}
+            onChange={(e) => { playClick(); setFilter(e.target.value as Filter); }}
             className="rounded-xl border border-zinc-700 px-3 py-2.5 text-sm text-zinc-100 focus:border-indigo-600 focus:outline-none"
           >
             <option value="all">All fonts</option>

@@ -3,6 +3,7 @@
 import { useMemo, useState } from "react";
 import { VARIANTS, type VariantId } from "@/lib/wingdings-maps";
 import { formatCodepoint, inspectChar } from "@/lib/translate";
+import { playClick } from "@/lib/sound";
 
 interface Props {
   text: string;
@@ -42,7 +43,7 @@ export default function Inspector({ text, variant }: Props) {
               <button
                 key={i}
                 type="button"
-                onClick={() => setSelectedIndex(i)}
+                onClick={() => { playClick(); setSelectedIndex(i); }}
                 aria-pressed={selectedIndex === i}
                 aria-label={`Inspect character ${ch === " " ? "space" : ch}`}
                 className={`min-w-9 rounded-lg border px-2 py-1.5 font-mono text-base transition ${

@@ -1,14 +1,23 @@
 "use client";
 
-import { useState } from "react";
-import Translator from "./Translator";
+import { useMemo, useState } from "react";
+import Translator, { type TranslatorDirection } from "./Translator";
 import Inspector from "./Inspector";
+import { decodeText } from "@/lib/translate";
 import type { VariantId } from "@/lib/wingdings-maps";
 
 /** Translator + inspector bound to one font variant (for dedicated converter pages). */
 export default function VariantTool({ defaultVariant }: { defaultVariant: VariantId }) {
   const [text, setText] = useState("Hello World!");
   const [variant, setVariant] = useState<VariantId>(defaultVariant);
+  const [direction, setDirection] = useState<TranslatorDirection>("encode");
+
+  // In decode mode the meaningful text to inspect is the decoded English,
+  // not the pasted symbols.
+  const inspectorText = useMemo(
+    () => (direction === "decode" ? decodeText(text, variant).output : text),
+    [direction, text, variant],
+  );
 
   return (
     <div className="space-y-10">
@@ -17,8 +26,9 @@ export default function VariantTool({ defaultVariant }: { defaultVariant: Varian
         setText={setText}
         variant={variant}
         setVariant={setVariant}
+        onDirectionChange={setDirection}
       />
-      <Inspector text={text} variant={variant} />
+      <Inspector text={inspectorText} variant={variant} />
     </div>
   );
 }
