@@ -137,8 +137,9 @@ let globalClicksWired = false;
 
 /**
  * Wire ONE window-level click listener so that, while sound is ON, a click
- * anywhere on the site plays the soft tick — including plain content that has
- * no control of its own (text, cards, empty areas, content links).
+ * on anything MEANINGFUL plays the soft tick — controls, content text,
+ * cards and links. Clicks on empty space (bare background, padding) stay
+ * silent: see isMeaningfulClick below.
  *
  * No double sounds: controls that already play a sound run their React
  * handler BEFORE this listener sees the event (React handlers fire during
@@ -147,11 +148,40 @@ let globalClicksWired = false;
  * Only primary-button clicks count; when sound is OFF, playClick stays
  * silent, so this listener changes nothing.
  */
+/**
+ * Decide whether a click landed on something MEANINGFUL — an interactive
+ * control (link, button, input, select, label, summary…) or on actual
+ * content (an element carrying visible text: headings, paragraphs, cards,
+ * list items…). Clicks on empty space — bare containers, padding, the page
+ * background — return false and stay silent.
+ */
+function isMeaningfulClick(target: EventTarget | null): boolean {
+  if (!(target instanceof Element)) return false;
+  if (
+    target.closest(
+      'a, button, select, input, textarea, label, summary, [role="button"], [contenteditable="true"]',
+    )
+  ) {
+    return true;
+  }
+  let node: Element | null = target;
+  while (node && node !== document.body) {
+    for (const child of node.childNodes) {
+      if (child.nodeType === 3 && child.textContent && child.textContent.trim() !== "") {
+        return true;
+      }
+    }
+    node = node.parentElement;
+  }
+  return false;
+}
+
 export function enableGlobalClicks(): void {
   if (globalClicksWired || typeof window === "undefined") return;
   globalClicksWired = true;
   window.addEventListener("click", (e) => {
     if (e.button !== 0) return;
+    if (!isMeaningfulClick(e.target)) return;
     playClick();
   });
 }
