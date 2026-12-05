@@ -4,7 +4,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { VARIANTS, type VariantId } from "@/lib/wingdings-maps";
 import { decodeText, encodeText } from "@/lib/translate";
 import { copyText } from "@/lib/clipboard";
-import { playClick, playConfirm } from "@/lib/sound";
+import { playClick, playConfirm, playSelect } from "@/lib/sound";
 
 export type TranslatorDirection = "encode" | "decode";
 
@@ -167,7 +167,7 @@ export default function Translator({ text, setText, variant, setVariant, onDirec
                   <button
                     key={v.id}
                     type="button"
-                    onClick={() => { playClick(); setVariant(v.id); }}
+                    onClick={() => { playSelect(); setVariant(v.id); }}
                     aria-pressed={active}
                     data-active={active}
                     className="glyph-dial rounded-2xl border border-zinc-800 bg-zinc-900/70 p-3.5 text-left"
@@ -212,7 +212,7 @@ export default function Translator({ text, setText, variant, setVariant, onDirec
                     <button
                       key={ex}
                       type="button"
-                      onClick={() => { playClick(); setText(shown); }}
+                      onClick={() => { playSelect(); setText(shown); }}
                       className="rounded-full border border-indigo-500/30 bg-indigo-500/10 px-3 py-1 text-xs font-semibold text-indigo-300 transition hover:border-indigo-400/60 hover:bg-indigo-500/20"
                     >
                       {shown}

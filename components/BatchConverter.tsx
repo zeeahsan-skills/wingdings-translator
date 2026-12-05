@@ -4,7 +4,7 @@ import { useMemo, useState } from "react";
 import { VARIANTS, type VariantId } from "@/lib/wingdings-maps";
 import { encodeText } from "@/lib/translate";
 import { copyText } from "@/lib/clipboard";
-import { playClick, playConfirm } from "@/lib/sound";
+import { playClick, playConfirm, playSelect } from "@/lib/sound";
 
 export default function BatchConverter() {
   const [input, setInput] = useState("");
@@ -67,7 +67,7 @@ export default function BatchConverter() {
           <select
             id="batch-variant"
             value={variant}
-            onChange={(e) => { playClick(); setVariant(e.target.value as VariantId); }}
+            onChange={(e) => { playSelect(); setVariant(e.target.value as VariantId); }}
             className="rounded-xl border border-zinc-700 px-3 py-2 text-sm text-zinc-100 focus:border-indigo-600 focus:outline-none"
           >
             {VARIANTS.map((v) => (

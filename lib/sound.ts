@@ -97,10 +97,40 @@ function gate(): boolean {
   return true;
 }
 
-/** Short, soft tick for ordinary button/control clicks. */
+/**
+ * Per-page click character: each font tool page gets its own pitch/shape, so
+ * a click on the Wingdings 2 page sounds different from one on Wingdings 3,
+ * Webdings or Gaster. Pages not listed use the Wingdings 1 tick.
+ */
+const PAGE_CLICKS: Record<string, { f: number; type: OscillatorType }> = {
+  "/": { f: 620, type: "triangle" }, // Wingdings 1 (homepage)
+  "/wingdings-2-translator": { f: 500, type: "triangle" },
+  "/wingdings-3-translator": { f: 760, type: "triangle" },
+  "/webdings-translator": { f: 430, type: "sine" },
+  "/gaster-translator": { f: 300, type: "sine" },
+  "/wingdings-image-translator": { f: 560, type: "triangle" },
+};
+
+/** Short, soft tick for clicks — its pitch follows the page being clicked on. */
 export function playClick(): void {
   if (!gate()) return;
-  tone(620, 0, 0.07, 0.06, "triangle");
+  let p: { f: number; type: OscillatorType } = { f: 620, type: "triangle" };
+  if (typeof window !== "undefined") {
+    const path = window.location.pathname.replace(/\/+$/, "") || "/";
+    p = PAGE_CLICKS[path] ?? p;
+  }
+  tone(p.f, 0, 0.07, 0.06, p.type);
+}
+
+/**
+ * Bright, short blip for CHOOSING something — font dials, dropdowns and
+ * example chips. Deliberately different from both the page click tick and
+ * the two-note copy chime, and the same on every page so a selection always
+ * sounds like a selection.
+ */
+export function playSelect(): void {
+  if (!gate()) return;
+  tone(880, 0, 0.055, 0.05, "sine");
 }
 
 let globalClicksWired = false;
