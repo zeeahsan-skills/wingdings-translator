@@ -4,7 +4,7 @@ import { useCallback, useEffect, useRef, useState } from "react";
 import Link from "next/link";
 import { getVariant, type VariantId } from "@/lib/wingdings-maps";
 import { copyText } from "@/lib/clipboard";
-import { playClick, playConfirm } from "@/lib/sound";
+import { playClick, playConfirm, playSelect } from "@/lib/sound";
 
 /* ------------------------------------------------------------------ */
 /*  Wingdings image decoder — 100% client-side.                        */
@@ -540,7 +540,7 @@ export default function ImageTranslator() {
         <select
           id="img-font"
           value={variant}
-          onChange={(e) => { playClick(); onVariantChange(e.target.value as VariantId); }}
+          onChange={(e) => { playSelect(); onVariantChange(e.target.value as VariantId); }}
           className="rounded-xl border border-zinc-700 bg-black/60 px-3 py-2 text-sm text-zinc-100 focus:border-indigo-500 focus:outline-none"
         >
           {VARIANT_OPTIONS.map((o) => (

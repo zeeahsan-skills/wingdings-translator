@@ -97,10 +97,93 @@ function gate(): boolean {
   return true;
 }
 
-/** Short, soft tick for ordinary button/control clicks. */
+/**
+ * Per-page click character: each font tool page gets its own pitch/shape, so
+ * a click on the Wingdings 2 page sounds different from one on Wingdings 3,
+ * Webdings or Gaster. Pages not listed use the Wingdings 1 tick.
+ */
+const PAGE_CLICKS: Record<string, { f: number; type: OscillatorType }> = {
+  "/": { f: 620, type: "triangle" }, // Wingdings 1 (homepage)
+  "/wingdings-2-translator": { f: 500, type: "triangle" },
+  "/wingdings-3-translator": { f: 760, type: "triangle" },
+  "/webdings-translator": { f: 430, type: "sine" },
+  "/gaster-translator": { f: 300, type: "sine" },
+  "/wingdings-image-translator": { f: 560, type: "triangle" },
+};
+
+/** Short, soft tick for clicks — its pitch follows the page being clicked on. */
 export function playClick(): void {
   if (!gate()) return;
-  tone(620, 0, 0.07, 0.06, "triangle");
+  let p: { f: number; type: OscillatorType } = { f: 620, type: "triangle" };
+  if (typeof window !== "undefined") {
+    const path = window.location.pathname.replace(/\/+$/, "") || "/";
+    p = PAGE_CLICKS[path] ?? p;
+  }
+  tone(p.f, 0, 0.07, 0.06, p.type);
+}
+
+/**
+ * Bright, short blip for CHOOSING something — font dials, dropdowns and
+ * example chips. Deliberately different from both the page click tick and
+ * the two-note copy chime, and the same on every page so a selection always
+ * sounds like a selection.
+ */
+export function playSelect(): void {
+  if (!gate()) return;
+  tone(880, 0, 0.055, 0.05, "sine");
+}
+
+let globalClicksWired = false;
+
+/**
+ * Wire ONE window-level click listener so that, while sound is ON, a click
+ * on anything MEANINGFUL plays the soft tick — controls, content text,
+ * cards and links. Clicks on empty space (bare background, padding) stay
+ * silent: see isMeaningfulClick below.
+ *
+ * No double sounds: controls that already play a sound run their React
+ * handler BEFORE this listener sees the event (React handlers fire during
+ * the bubble pass at the app root; this listener sits on window, later in
+ * the same pass), and the shared gate then suppresses this second sound.
+ * Only primary-button clicks count; when sound is OFF, playClick stays
+ * silent, so this listener changes nothing.
+ */
+/**
+ * Decide whether a click landed on something MEANINGFUL — an interactive
+ * control (link, button, input, select, label, summary…) or on actual
+ * content (an element carrying visible text: headings, paragraphs, cards,
+ * list items…). Clicks on empty space — bare containers, padding, the page
+ * background — return false and stay silent.
+ */
+function isMeaningfulClick(target: EventTarget | null): boolean {
+  if (!(target instanceof Element)) return false;
+  if (
+    target.closest(
+      'a, button, select, input, textarea, label, summary, [role="button"], [contenteditable="true"]',
+    )
+  ) {
+    return true;
+  }
+  let node: Element | null = target;
+  while (node && node !== document.body) {
+    for (const child of node.childNodes) {
+      if (child.nodeType === 3 && child.textContent && child.textContent.trim() !== "") {
+        return true;
+      }
+    }
+    node = node.parentElement;
+  }
+  return false;
+}
+
+export function enableGlobalClicks(): void {
+  if (globalClicksWired || typeof window === "undefined") return;
+  globalClicksWired = true;
+  window.addEventListener("click", (e) => {
+    if (e.button !== 0) return;
+    if (!isMeaningfulClick(e.target)) return;
+    playClick();
+  });
 }
 
 /** Gentle two-note confirmation — successful copy actions only. */
