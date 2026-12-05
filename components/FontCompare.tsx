@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import { VARIANTS } from "@/lib/wingdings-maps";
 import { encodeText } from "@/lib/translate";
 import { copyText } from "@/lib/clipboard";
+import { playConfirm } from "@/lib/sound";
 
 /**
  * Font comparison: type once, see the same text in all four symbol fonts
@@ -26,6 +27,7 @@ export default function FontCompare() {
   async function handleCopy(id: string, value: string) {
     const ok = await copyText(value);
     if (ok) {
+      playConfirm();
       setCopiedId(id);
       window.setTimeout(() => setCopiedId(null), 1300);
     }

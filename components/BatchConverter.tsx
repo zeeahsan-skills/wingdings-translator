@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import { VARIANTS, type VariantId } from "@/lib/wingdings-maps";
 import { encodeText } from "@/lib/translate";
 import { copyText } from "@/lib/clipboard";
+import { playClick, playConfirm } from "@/lib/sound";
 
 export default function BatchConverter() {
   const [input, setInput] = useState("");
@@ -20,6 +21,7 @@ export default function BatchConverter() {
   async function copyOne(i: number) {
     const ok = await copyText(results[i]);
     if (ok) {
+      playConfirm();
       setCopiedKey(`line-${i}`);
       window.setTimeout(() => setCopiedKey(null), 1400);
     }
@@ -28,6 +30,7 @@ export default function BatchConverter() {
   /** Export workspace: download numbered results as a .txt file, generated locally. */
   function downloadTxt() {
     if (results.length === 0) return;
+    playClick();
     const body = results.map((r, i) => `${i + 1}. ${r}`).join("\n");
     const header = `Wingdings batch conversion (${variant}, English → symbols)\nGenerated locally in your browser — nothing was uploaded.\n\n`;
     const blob = new Blob([header + body + "\n"], { type: "text/plain;charset=utf-8" });
@@ -44,6 +47,7 @@ export default function BatchConverter() {
   async function copyAll() {
     const ok = await copyText(results.join("\n"));
     if (ok) {
+      playConfirm();
       setCopiedKey("all");
       window.setTimeout(() => setCopiedKey(null), 1400);
     }
@@ -63,7 +67,7 @@ export default function BatchConverter() {
           <select
             id="batch-variant"
             value={variant}
-            onChange={(e) => setVariant(e.target.value as VariantId)}
+            onChange={(e) => { playClick(); setVariant(e.target.value as VariantId); }}
             className="rounded-xl border border-zinc-700 px-3 py-2 text-sm text-zinc-100 focus:border-indigo-600 focus:outline-none"
           >
             {VARIANTS.map((v) => (
@@ -97,7 +101,7 @@ export default function BatchConverter() {
           </button>
           <button
             type="button"
-            onClick={() => setInput("")}
+            onClick={() => { playClick(); setInput(""); }}
             disabled={!input}
             className="rounded-xl border border-zinc-800 px-4 py-2 text-sm font-semibold text-zinc-300 hover:bg-zinc-900 disabled:cursor-not-allowed disabled:opacity-50"
           >

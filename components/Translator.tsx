@@ -2,14 +2,20 @@
 
 import { useEffect, useMemo, useRef, useState } from "react";
 import { VARIANTS, type VariantId } from "@/lib/wingdings-maps";
-import { encodeText } from "@/lib/translate";
+import { decodeText, encodeText } from "@/lib/translate";
 import { copyText } from "@/lib/clipboard";
+import { playClick, playConfirm } from "@/lib/sound";
+
+export type TranslatorDirection = "encode" | "decode";
 
 interface Props {
   text: string;
   setText: (t: string) => void;
   variant: VariantId;
   setVariant: (v: VariantId) => void;
+  /** Notified when the user swaps between encoding and decoding, so sibling
+   *  tools (the inspector) can follow the meaningful side of the text. */
+  onDirectionChange?: (d: TranslatorDirection) => void;
 }
 
 /** Renders output glyphs so newly arrived characters flip into existence. */
@@ -58,17 +64,36 @@ function MorphingOutput({ output }: { output: string }) {
   );
 }
 
-export default function Translator({ text, setText, variant, setVariant }: Props) {
+export default function Translator({ text, setText, variant, setVariant, onDirectionChange }: Props) {
   const [copied, setCopied] = useState(false);
+  const [direction, setDirection] = useState<TranslatorDirection>("encode");
+  const decoding = direction === "decode";
 
-  const result = useMemo(() => encodeText(text, variant), [text, variant]);
-  const output = result.output;
-  const unsupported = result.unsupported;
+  const encoded = useMemo(() => encodeText(text, variant), [text, variant]);
+  const decoded = useMemo(
+    () => (decoding ? decodeText(text, variant) : null),
+    [text, variant, decoding],
+  );
+  const output = decoding ? decoded!.output : encoded.output;
+  const unsupported = decoding ? decoded!.unmapped : encoded.unsupported;
+  const ambiguous = decoding ? decoded!.ambiguous : [];
   const activeVariant = VARIANTS.find((v) => v.id === variant)!;
+
+  /** Flip the conversion direction and carry the current output into the
+   *  input, so swapping back and forth round-trips the same text. */
+  function handleSwap() {
+    playClick();
+    const next: TranslatorDirection = decoding ? "encode" : "decode";
+    setDirection(next);
+    onDirectionChange?.(next);
+    setText(output);
+    setCopied(false);
+  }
 
   async function handleCopy() {
     const ok = await copyText(output);
     if (ok) {
+      playConfirm();
       setCopied(true);
       window.setTimeout(() => setCopied(false), 1600);
     }
@@ -79,6 +104,7 @@ export default function Translator({ text, setText, variant, setVariant }: Props
    *  everywhere. */
   function downloadPng() {
     if (!output) return;
+    playClick();
     const fontPx = 40;
     const lineHeight = Math.round(fontPx * 1.5);
     const pad = 32;
@@ -141,7 +167,7 @@ export default function Translator({ text, setText, variant, setVariant }: Props
                   <button
                     key={v.id}
                     type="button"
-                    onClick={() => setVariant(v.id)}
+                    onClick={() => { playClick(); setVariant(v.id); }}
                     aria-pressed={active}
                     data-active={active}
                     className="glyph-dial rounded-2xl border border-zinc-800 bg-zinc-900/70 p-3.5 text-left"
@@ -168,44 +194,57 @@ export default function Translator({ text, setText, variant, setVariant }: Props
             {/* Input */}
             <div className="min-w-0">
               <label htmlFor="translator-input" className="font-display text-xs font-bold tracking-[0.18em] text-zinc-400">
-                ⌨ INPUT — PLAIN TEXT
+                {decoding ? `⌨ INPUT — ${activeVariant.label.toUpperCase()} SYMBOLS` : "⌨ INPUT — PLAIN TEXT"}
               </label>
               <textarea
                 id="translator-input"
                 value={text}
                 onChange={(e) => setText(e.target.value)}
                 rows={6}
-                placeholder="Type English here — watch it become symbols…"
+                placeholder={decoding ? `Paste ${activeVariant.label} symbols here — watch them become English…` : "Type English here — watch it become symbols…"}
                 className="mt-2.5 w-full resize-y rounded-2xl border border-zinc-800 bg-black/60 p-4 text-base leading-relaxed text-zinc-100 placeholder:text-zinc-400 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/30"
               />
               <div className="mt-2.5 flex flex-wrap items-center gap-2">
                 <span className="text-xs font-medium text-zinc-400">Try:</span>
-                {["Hello World!", "I love you", "Secret message"].map((ex) => (
-                  <button
-                    key={ex}
-                    type="button"
-                    onClick={() => setText(ex)}
-                    className="rounded-full border border-indigo-500/30 bg-indigo-500/10 px-3 py-1 text-xs font-semibold text-indigo-300 transition hover:border-indigo-400/60 hover:bg-indigo-500/20"
-                  >
-                    {ex}
-                  </button>
-                ))}
+                {["Hello World!", "I love you", "Secret message"].map((ex) => {
+                  const shown = decoding ? encodeText(ex, variant).output : ex;
+                  return (
+                    <button
+                      key={ex}
+                      type="button"
+                      onClick={() => { playClick(); setText(shown); }}
+                      className="rounded-full border border-indigo-500/30 bg-indigo-500/10 px-3 py-1 text-xs font-semibold text-indigo-300 transition hover:border-indigo-400/60 hover:bg-indigo-500/20"
+                    >
+                      {shown}
+                    </button>
+                  );
+                })}
               </div>
               <p className="mt-1.5 text-xs text-zinc-400" aria-live="polite">
                 {text.length} character{text.length === 1 ? "" : "s"} · converts live as you type
               </p>
             </div>
 
-            {/* Data stream divider */}
-            <div className="flex items-center justify-center" aria-hidden="true">
-              <div className="stream-line h-10 w-0.5 md:h-auto md:w-10 md:self-stretch" />
+            {/* Swap control between the panes */}
+            <div className="flex items-center justify-center gap-2 md:flex-col">
+              <div aria-hidden="true" className="stream-line h-0.5 w-8 md:h-8 md:w-0.5" />
+              <button
+                type="button"
+                onClick={handleSwap}
+                aria-label={decoding ? "Swap back to encoding: convert English into symbols" : "Swap to decoding: convert symbols back into English"}
+                title={decoding ? "Back to English → symbols" : "Symbols → English (decode)"}
+                className="shrink-0 rounded-full border border-indigo-500/40 bg-indigo-500/10 px-3.5 py-2 text-xs font-bold tracking-wide text-indigo-200 transition hover:border-indigo-400/70 hover:bg-indigo-500/20 active:scale-95"
+              >
+                ⇄ Swap
+              </button>
+              <div aria-hidden="true" className="stream-line h-0.5 w-8 md:h-8 md:w-0.5" />
             </div>
 
             {/* Output */}
             <div className="min-w-0">
               <div className="flex flex-wrap items-center justify-between gap-2">
                 <p className="font-display text-xs font-bold tracking-[0.18em] text-zinc-400" id="translator-output-label">
-                  ✦ OUTPUT — {activeVariant.label.toUpperCase()}
+                  {decoding ? "✦ OUTPUT — PLAIN TEXT" : `✦ OUTPUT — ${activeVariant.label.toUpperCase()}`}
                 </p>
               </div>
               <div
@@ -222,7 +261,7 @@ export default function Translator({ text, setText, variant, setVariant }: Props
                   disabled={!output}
                   className="rounded-xl bg-gradient-to-r from-indigo-600 via-violet-600 to-fuchsia-600 px-5 py-2.5 text-sm font-bold text-white shadow-lg shadow-violet-900/40 transition hover:brightness-110 active:scale-95 disabled:cursor-not-allowed disabled:opacity-40 disabled:shadow-none"
                 >
-                  {copied ? "✓ Copied to clipboard!" : "⧉ Copy symbols"}
+                  {copied ? "✓ Copied to clipboard!" : decoding ? "⧉ Copy text" : "⧉ Copy symbols"}
                 </button>
                 <button
                   type="button"
@@ -235,7 +274,7 @@ export default function Translator({ text, setText, variant, setVariant }: Props
                 </button>
                 <button
                   type="button"
-                  onClick={() => setText("")}
+                  onClick={() => { playClick(); setText(""); }}
                   disabled={!text}
                   className="rounded-xl border border-zinc-800 px-4 py-2.5 text-sm font-semibold text-zinc-400 transition hover:border-zinc-600 hover:text-zinc-200 disabled:cursor-not-allowed disabled:opacity-40"
                 >
@@ -244,6 +283,17 @@ export default function Translator({ text, setText, variant, setVariant }: Props
               </div>
             </div>
           </div>
+
+          {/* Ambiguity notice — decoding only: some symbols map to several keys */}
+          {ambiguous.length > 0 && (
+            <p className="mt-4 rounded-xl border border-indigo-500/30 bg-indigo-500/10 px-4 py-2.5 text-sm text-indigo-200">
+              Some symbols can mean more than one letter — the most common match was used:{" "}
+              <strong>
+                {ambiguous.slice(0, 6).map((a) => `${a.symbol} → ${a.chosen}`).join("   ")}
+              </strong>
+              {ambiguous.length > 6 && ` (+${ambiguous.length - 6} more)`}
+            </p>
+          )}
 
           {/* Honest notice — competitors pass these through silently */}
           {unsupported.length > 0 && (

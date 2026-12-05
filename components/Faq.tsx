@@ -1,4 +1,5 @@
 import { SITE_NAME } from "@/lib/site";
+import SoundSummary from "./SoundSummary";
 
 const FAQS = [
   {
@@ -68,10 +69,10 @@ export default function Faq() {
       <div className="mt-4 space-y-2">
         {FAQS.map((f) => (
           <details key={f.q} className="group rounded-2xl border border-zinc-800 bg-zinc-900 px-5 py-4 shadow-sm">
-            <summary className="cursor-pointer list-none text-base font-semibold text-zinc-100 marker:hidden [&::-webkit-details-marker]:hidden">
+            <SoundSummary className="cursor-pointer list-none text-base font-semibold text-zinc-100 marker:hidden [&::-webkit-details-marker]:hidden">
               <span className="mr-2 inline-block text-indigo-400 transition group-open:rotate-90" aria-hidden="true">▸</span>
               {f.q}
-            </summary>
+            </SoundSummary>
             <p className="mt-2 text-sm leading-relaxed text-zinc-400">{f.a}</p>
           </details>
         ))}

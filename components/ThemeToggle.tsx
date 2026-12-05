@@ -1,6 +1,7 @@
 "use client";
 
 import { useEffect, useState } from "react";
+import { playClick } from "@/lib/sound";
 
 type Theme = "dark" | "light";
 
@@ -23,6 +24,7 @@ export default function ThemeToggle() {
   }, []);
 
   function toggle() {
+    playClick();
     const next: Theme = theme === "dark" ? "light" : "dark";
     setTheme(next);
     applyTheme(next);

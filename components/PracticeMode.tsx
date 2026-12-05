@@ -2,6 +2,7 @@
 
 import { useEffect, useMemo, useState } from "react";
 import { VARIANTS, getVariant, type SymbolEntry, type VariantId } from "@/lib/wingdings-maps";
+import { playClick } from "@/lib/sound";
 
 /** A quiz question: guess which key produces the shown symbol. */
 interface Question {
@@ -47,6 +48,7 @@ export default function PracticeMode() {
   );
 
   function newQuestion(v: VariantId, avoid?: SymbolEntry) {
+    playClick();
     setQuestion(makeQuestion(v, avoid));
     setPicked(null);
   }
@@ -58,6 +60,7 @@ export default function PracticeMode() {
 
   function answer(ch: string) {
     if (picked !== null || question === null) return;
+    playClick();
     setPicked(ch);
     setTotal((t) => t + 1);
     if (ch === question.entry.char) {
@@ -69,6 +72,7 @@ export default function PracticeMode() {
   }
 
   function reset() {
+    playClick();
     setCorrect(0);
     setTotal(0);
     setStreak(0);
