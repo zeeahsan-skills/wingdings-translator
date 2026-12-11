@@ -1,0 +1,70 @@
+import type { Metadata } from "next";
+import { CONTACT_EMAIL, pageOpenGraph, SITE_NAME } from "@/lib/site";
+import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
+import AnimatedTitle from "@/components/AnimatedTitle";
+
+export const metadata: Metadata = {
+  title: "Terms of Service",
+  description: `Terms of service for ${SITE_NAME}: free use of the translator tools, acceptable use, and the limits of our responsibility.`,
+  alternates: { canonical: "/terms" },
+  openGraph: pageOpenGraph("/terms"),
+};
+
+export default function TermsPage() {
+  return (
+    <>
+      <BreadcrumbJsonLd trail={[{ name: "Home", path: "/" }, { name: "Terms of Service", path: "/terms/" }]} />
+    <div className="mx-auto max-w-3xl px-4 py-10">
+      <h1 className="font-title text-3xl font-extrabold tracking-tight" aria-label="Terms of Service"><AnimatedTitle text="Terms of Service" /></h1>
+      <p className="mt-2 text-sm text-zinc-400">Last updated: December 2026</p>
+      <div className="mt-6 space-y-4 text-zinc-400 leading-relaxed">
+        <h2 className="text-xl font-bold text-zinc-100">The service</h2>
+        <p>
+          {SITE_NAME} provides free online tools that convert text to and from Wingdings,
+          Wingdings 2, Wingdings 3 and Webdings symbols, decode symbols from images, and
+          reference charts for those symbol sets. The tools run in your browser and are provided
+          for personal, educational and commercial use at no charge.
+        </p>
+        <h2 className="text-xl font-bold text-zinc-100">Acceptable use</h2>
+        <p>
+          You may use the tools and copy the symbols they produce freely. You agree not to use
+          the site to break the law, to attempt to disrupt or overload the service, or to
+          misrepresent the site as your own. Automated access that degrades the service for
+          other visitors may be blocked.
+        </p>
+        <h2 className="text-xl font-bold text-zinc-100">Accuracy</h2>
+        <p>
+          Symbol mappings are checked against documented character charts, and the image
+          decoder reports symbols it is unsure about. Even so, conversions — especially image
+          decoding — can contain errors. The tools are provided &ldquo;as is&rdquo;, without
+          warranty of any kind, and you should verify important text yourself before relying
+          on it.
+        </p>
+        <h2 className="text-xl font-bold text-zinc-100">Trademarks</h2>
+        <p>
+          Wingdings and Webdings are trademarks of Microsoft Corporation. This is an independent
+          tool, not affiliated with or endorsed by Microsoft. Symbols shown on this site are
+          portable Unicode approximations of the original font glyphs, not the Microsoft fonts
+          themselves.
+        </p>
+        <h2 className="text-xl font-bold text-zinc-100">Limitation of liability</h2>
+        <p>
+          To the fullest extent permitted by law, {SITE_NAME} is not liable for any loss or
+          damage arising from use of, or inability to use, the tools — including messages that
+          render incorrectly on a recipient&apos;s device.
+        </p>
+        <h2 className="text-xl font-bold text-zinc-100">Changes</h2>
+        <p>
+          These terms may be updated as the site evolves. The current version always lives on
+          this page, with the date above. Continued use of the site after a change means you
+          accept the updated terms.
+        </p>
+        <h2 className="text-xl font-bold text-zinc-100">Contact</h2>
+        <p>
+          Questions about these terms: <a className="text-indigo-400 underline" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
+        </p>
+      </div>
+    </div>
+    </>
+  );
+}
