@@ -93,6 +93,77 @@ export default function AlphabetChartPage() {
         </p>
       </section>
 
+      <section className="mt-14 rounded-2xl border border-zinc-800 bg-zinc-900 p-6 shadow-sm">
+        <h2 className="text-xl font-bold text-zinc-100">What is a Wingdings character map?</h2>
+        <p className="mt-3 text-sm leading-relaxed text-zinc-400">
+          A character map is the master list of a font: every symbol it contains, paired with
+          the keyboard key that produces it. For Wingdings that list is the whole secret —
+          because each key draws a picture instead of a letter, the map is both the encoder
+          and the decoder. This page is that map for all four fonts in the family: Wingdings 1,
+          Wingdings 2, Wingdings 3 and Webdings, searchable and click-to-copy, instead of a
+          static image you have to squint at.
+        </p>
+      </section>
+
+      <section className="mt-14 rounded-2xl border border-zinc-800 bg-zinc-900 p-6 shadow-sm">
+        <h2 className="text-xl font-bold text-zinc-100">Decode a message with the chart</h2>
+        <p className="mt-3 text-sm leading-relaxed text-zinc-400">
+          To read a symbol message by hand, find each symbol in the chart and note the key
+          shown on its card — the letters spell the message in order. Work with the font the
+          message was written in; the filter above switches the whole chart between Wingdings
+          1, 2, 3 and Webdings. For long messages the{" "}
+          <Link href="/" className="font-semibold text-indigo-400 hover:underline">
+            translator&apos;s decode mode
+          </Link>{" "}
+          is faster, and for screenshots the{" "}
+          <Link href="/wingdings-image-translator/" className="font-semibold text-indigo-400 hover:underline">
+            image translator
+          </Link>{" "}
+          reads the picture directly. The chart shines for single mystery symbols and for
+          learning the set.
+        </p>
+      </section>
+
+      <section className="mt-14 rounded-2xl border border-zinc-800 bg-zinc-900 p-6 shadow-sm">
+        <h2 className="text-xl font-bold text-zinc-100">The Wingdings alphabet, A to Z</h2>
+        <p className="mt-3 text-sm leading-relaxed text-zinc-400">
+          The letters are the heart of every Wingdings message. In Wingdings 1, capitals and
+          lowercase map to different symbol sets — hands and office icons up top, a mix of
+          signs and shapes below — which is why case matters when you encode. Numbers and
+          punctuation have their own glyphs too, including the famous checkbox marks. Filter
+          the chart by font and scan the letter rows to see the full alphabet at a glance, or
+          search a symbol by name when you know what you are looking for.
+        </p>
+      </section>
+
+      <section className="mt-14 rounded-2xl border border-zinc-800 bg-zinc-900 p-6 shadow-sm">
+        <h2 className="text-xl font-bold text-zinc-100">Copy any symbol with one click</h2>
+        <p className="mt-3 text-sm leading-relaxed text-zinc-400">
+          Every card on this chart copies its symbol when clicked — no selecting, no
+          right-click menus, no retyping from a picture of a chart. The copied character is a
+          portable Unicode symbol, so it pastes into chats, bios, documents and design tools
+          without needing the Wingdings font installed. Appearance varies a little by device,
+          and a few symbols render as colour emoji on phones; for pixel-exact results, the
+          translator&apos;s PNG download turns your text into an image instead.
+        </p>
+      </section>
+
+      <section className="mt-14 rounded-2xl border border-zinc-800 bg-zinc-900 p-6 shadow-sm">
+        <h2 className="text-xl font-bold text-zinc-100">Which font&apos;s chart do you need?</h2>
+        <p className="mt-3 text-sm leading-relaxed text-zinc-400">
+          Wingdings 1 is the classic set and the default for a reason: most messages, and all
+          of Gaster&apos;s lines, use it. Wingdings 2 adds stationery and circled numbers,
+          Wingdings 3 is arrows and keyboard keys, and Webdings is the pictogram set of
+          transport, buildings and media controls. If a symbol will not decode sensibly in one
+          chart, switch the filter — the same picture means different letters in different
+          fonts. The{" "}
+          <Link href="/webdings-vs-wingdings/" className="font-semibold text-indigo-400 hover:underline">
+            Webdings vs Wingdings guide
+          </Link>{" "}
+          explains the family in full.
+        </p>
+      </section>
+
       <div className="mt-14">
         <PageFaq items={FAQS} />
       </div>

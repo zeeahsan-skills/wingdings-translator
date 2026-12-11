@@ -55,6 +55,29 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         <a href="#main-content" className="skip-link">
           Skip to content
         </a>
+        <script
+          type="application/ld+json"
+          dangerouslySetInnerHTML={{
+            __html: JSON.stringify([
+              {
+                "@context": "https://schema.org",
+                "@type": "Organization",
+                name: SITE_NAME,
+                url: SITE_URL,
+                logo: `${SITE_URL}${OG_IMAGE_PATH}`,
+                email: "malikahsan.media@gmail.com",
+              },
+              {
+                "@context": "https://schema.org",
+                "@type": "WebSite",
+                name: SITE_NAME,
+                url: SITE_URL,
+                description: SITE_TAGLINE,
+                publisher: { "@type": "Organization", name: SITE_NAME, url: SITE_URL },
+              },
+            ]),
+          }}
+        />
         <GlobalClickSound />
         <Header />
         <main id="main-content" className="flex-1">

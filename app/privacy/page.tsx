@@ -60,6 +60,23 @@ export default function PrivacyPage() {
           first and the date above will change. Until then, the short version at the top remains
           the whole story.
         </p>
+        <h2 className="text-xl font-bold text-zinc-100">Third-party services</h2>
+        <p>
+          The site is hosted on a cloud platform that serves the pages and may keep the
+          standard technical logs described above. Fonts are loaded as part of the page itself.
+          We do not embed social-media widgets, advertising networks, or analytics beacons, so
+          no third party receives a record of your visit from us beyond the hosting
+          provider&apos;s ordinary server logs. If that ever changes — for example, if
+          advertising is added to keep the tools free — this policy will name the provider and
+          explain any cookies it sets before they are used.
+        </p>
+        <h2 className="text-xl font-bold text-zinc-100">Your rights</h2>
+        <p>
+          Because we hold no accounts and collect no personal information, there is no profile
+          to access, correct, export, or delete. Anything stored on your device — the theme and
+          sound preferences in local storage — is under your control in your browser settings.
+          If you email us, we keep that correspondence only as long as needed to answer you.
+        </p>
         <h2 className="text-xl font-bold text-zinc-100">Contact</h2>
         <p>
           Questions about this policy: <a className="text-indigo-400 underline" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>

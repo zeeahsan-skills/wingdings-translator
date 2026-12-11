@@ -45,6 +45,34 @@ export default function DisclaimerPage() {
           Pages on this site may link to external websites for reference. We do not control
           those sites and are not responsible for their content or availability.
         </p>
+        <h2 className="text-xl font-bold text-zinc-100">No professional advice</h2>
+        <p>
+          Guides on this site explain how symbol fonts work and how to use them. They are
+          general information, not legal, academic, or professional advice. Historical notes
+          about Wingdings and Webdings are summarised from public sources in good faith; for
+          authoritative detail, consult the font owners&apos; documentation.
+        </p>
+        <h2 className="text-xl font-bold text-zinc-100">Rendering differences</h2>
+        <p>
+          Copied symbols are Unicode approximations. The same character can look slightly
+          different — or occasionally render as colour emoji, or as an empty box on systems
+          lacking a suitable font. We cannot control how other devices and apps draw these
+          characters, and a message that looks perfect on your screen may look different to
+          its reader. The PNG download exists for cases where exact appearance matters.
+        </p>
+        <h2 className="text-xl font-bold text-zinc-100">Advertising</h2>
+        <p>
+          The tools are currently free of advertising. If ads are ever introduced to cover
+          hosting costs, they will be clearly distinguishable from the tools themselves, and
+          the privacy policy will be updated to explain any cookies involved before they are
+          set. Advertisements, if present, do not imply endorsement of the advertised products.
+        </p>
+        <h2 className="text-xl font-bold text-zinc-100">Corrections</h2>
+        <p>
+          If you spot an error in a mapping, a guide, or this disclaimer, tell us through the
+          contact page. Verified corrections are applied promptly — accuracy is the whole
+          point of a translator, and reader reports have fixed real mistakes before.
+        </p>
         <h2 className="text-xl font-bold text-zinc-100">Contact</h2>
         <p>
           Questions about this disclaimer: <a className="text-indigo-400 underline" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>
