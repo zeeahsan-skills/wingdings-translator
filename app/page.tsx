@@ -56,7 +56,7 @@ export default function Home() {
             FREE FOREVER · NO SIGN-UP · INSTANT
           </p>
           <h1
-            className="font-title mx-auto mt-5 whitespace-nowrap text-[clamp(0.95rem,3.6vw,2.5rem)] font-extrabold tracking-tight"
+            className="font-title mx-auto mt-5 text-balance text-[clamp(1.8rem,3.4vw,2.35rem)] font-extrabold leading-tight tracking-tight lg:whitespace-nowrap"
             aria-label="Wingdings Translator — Convert and Decode Symbols"
           >
             {"Wingdings Translator — Convert & Decode Symbols".split(" ").map((word, wi, words) => {
