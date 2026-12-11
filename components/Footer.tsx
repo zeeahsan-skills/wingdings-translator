@@ -24,9 +24,13 @@ export default function Footer() {
             <li><Link className="text-zinc-400 hover:text-indigo-400" href="/wingdings-3-translator/">Wingdings 3 translator</Link></li>
             <li><Link className="text-zinc-400 hover:text-indigo-400" href="/webdings-translator/">Webdings translator</Link></li>
             <li><Link className="text-zinc-400 hover:text-indigo-400" href="/how-to-write-in-wingdings/">How to write in Wingdings</Link></li>
+            <li><Link className="text-zinc-400 hover:text-indigo-400" href="/how-to-speak-wingdings/">How to speak Wingdings</Link></li>
+            <li><Link className="text-zinc-400 hover:text-indigo-400" href="/webdings-vs-wingdings/">Webdings vs Wingdings</Link></li>
             <li><Link className="text-zinc-400 hover:text-indigo-400" href="/#compatibility">Compatibility guide</Link></li>
             <li><Link className="text-zinc-400 hover:text-indigo-400" href="/about">About</Link></li>
             <li><Link className="text-zinc-400 hover:text-indigo-400" href="/privacy">Privacy</Link></li>
+            <li><Link className="text-zinc-400 hover:text-indigo-400" href="/terms">Terms</Link></li>
+            <li><Link className="text-zinc-400 hover:text-indigo-400" href="/disclaimer">Disclaimer</Link></li>
             <li><Link className="text-zinc-400 hover:text-indigo-400" href="/contact">Contact</Link></li>
           </ul>
         </nav>

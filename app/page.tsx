@@ -241,6 +241,8 @@ export default function Home() {
             <li><Link href="/wingdings-3-translator/" className="font-semibold text-indigo-400 hover:underline">Wingdings 3 translator</Link><span className="text-zinc-400"> — arrows &amp; directional symbols</span></li>
             <li><Link href="/webdings-translator/" className="font-semibold text-indigo-400 hover:underline">Webdings translator</Link><span className="text-zinc-400"> — web-style icon font</span></li>
             <li><Link href="/how-to-write-in-wingdings/" className="font-semibold text-indigo-400 hover:underline">How to write in Wingdings</Link><span className="text-zinc-400"> — Word, Google Docs &amp; mobile guide</span></li>
+            <li><Link href="/how-to-speak-wingdings/" className="font-semibold text-indigo-400 hover:underline">How to speak Wingdings</Link><span className="text-zinc-400"> — is it a language? Reading it aloud</span></li>
+            <li><Link href="/webdings-vs-wingdings/" className="font-semibold text-indigo-400 hover:underline">Webdings vs Wingdings</Link><span className="text-zinc-400"> — the real difference, side by side</span></li>
           </ul>
         </nav>
       </div>

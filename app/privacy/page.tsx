@@ -5,7 +5,7 @@ import AnimatedTitle from "@/components/AnimatedTitle";
 
 export const metadata: Metadata = {
   title: "Privacy Policy",
-  description: `Privacy policy for ${SITE_NAME}: what data is (and isn't) collected.`,
+  description: `Privacy policy for ${SITE_NAME}: conversion runs in your browser, your text and images are never uploaded, and no tracking cookies are set.`,
   alternates: { canonical: "/privacy" },
   openGraph: pageOpenGraph("/privacy"),
 };
@@ -16,7 +16,7 @@ export default function PrivacyPage() {
       <BreadcrumbJsonLd trail={[{ name: "Home", path: "/" }, { name: "Privacy Policy", path: "/privacy/" }]} />
     <div className="mx-auto max-w-3xl px-4 py-10">
       <h1 className="font-title text-3xl font-extrabold tracking-tight" aria-label="Privacy Policy"><AnimatedTitle text="Privacy Policy" /></h1>
-      <p className="mt-2 text-sm text-zinc-400">Last updated: October 2026</p>
+      <p className="mt-2 text-sm text-zinc-400">Last updated: December 2026</p>
       <div className="mt-6 space-y-4 text-zinc-400 leading-relaxed">
         <h2 className="text-xl font-bold text-zinc-100">The short version</h2>
         <p>
@@ -36,10 +36,29 @@ export default function PrivacyPage() {
           browser type, and pages requested) for security and reliability. We do not combine these
           logs with any content you convert.
         </p>
-        <h2 className="text-xl font-bold text-zinc-100">Cookies</h2>
+        <h2 className="text-xl font-bold text-zinc-100">Cookies and local storage</h2>
         <p>
-          This site does not set advertising or tracking cookies. Any preferences you change stay in
-          your current browser session only.
+          This site does not set advertising or tracking cookies. Two preferences — your theme
+          choice and whether interface sounds are on — are remembered in your browser&apos;s local
+          storage so the site opens the way you left it. They never leave your device, contain
+          no personal information, and you can clear them at any time in your browser settings.
+        </p>
+        <h2 className="text-xl font-bold text-zinc-100">Images you decode</h2>
+        <p>
+          Pictures you open in the image translator are processed entirely on your device. They
+          are not uploaded, stored, or shared — closing the tab discards them completely.
+        </p>
+        <h2 className="text-xl font-bold text-zinc-100">Children</h2>
+        <p>
+          The tools are general-audience utilities with no accounts, chat, or user-generated
+          content. Because we collect no personal information, there is nothing for a parent or
+          guardian to request or delete.
+        </p>
+        <h2 className="text-xl font-bold text-zinc-100">Changes to this policy</h2>
+        <p>
+          If the site ever adds analytics, advertising, or accounts, this page will be updated
+          first and the date above will change. Until then, the short version at the top remains
+          the whole story.
         </p>
         <h2 className="text-xl font-bold text-zinc-100">Contact</h2>
         <p>
