@@ -79,6 +79,14 @@ export default function TermsPage() {
           unenforceable, the rest continues to apply. Nothing here limits rights you have under
           consumer-protection law in your own country.
         </p>
+        <h2 className="text-xl font-bold text-zinc-100">Feedback and suggestions</h2>
+        <p>
+          Suggestions sent through the contact page help improve the tools. By sending a
+          suggestion you allow us to use the idea without obligation or payment — though
+          mapping corrections that make the charts more accurate will always earn our thanks.
+          Please do not send confidential information by email; the tools themselves never ask
+          for any.
+        </p>
         <h2 className="text-xl font-bold text-zinc-100">Contact</h2>
         <p>
           Questions about these terms: <a className="text-indigo-400 underline" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>

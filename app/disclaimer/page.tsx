@@ -60,6 +60,13 @@ export default function DisclaimerPage() {
           characters, and a message that looks perfect on your screen may look different to
           its reader. The PNG download exists for cases where exact appearance matters.
         </p>
+        <h2 className="text-xl font-bold text-zinc-100">Advertising</h2>
+        <p>
+          The tools are currently free of advertising. If ads are ever introduced to cover
+          hosting costs, they will be clearly distinguishable from the tools themselves, and
+          the privacy policy will be updated to explain any cookies involved before they are
+          set. Advertisements, if present, do not imply endorsement of the advertised products.
+        </p>
         <h2 className="text-xl font-bold text-zinc-100">Contact</h2>
         <p>
           Questions about this disclaimer: <a className="text-indigo-400 underline" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>

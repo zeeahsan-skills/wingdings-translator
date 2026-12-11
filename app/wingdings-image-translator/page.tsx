@@ -389,6 +389,37 @@ export default function WingdingsImageTranslatorPage() {
           </p>
         </section>
 
+        <section className="mt-14 rounded-2xl border border-zinc-800 bg-zinc-900 p-6 shadow-sm">
+          <h2 className="text-xl font-bold text-zinc-100">Why Google Lens and OCR apps fail on Wingdings</h2>
+          <p className="mt-3 text-sm leading-relaxed text-zinc-400">
+            It is natural to try Google Lens, Apple Live Text, or a general OCR app first — and
+            natural to be disappointed. Those tools are trained to find letters, numbers and
+            real-world objects. A Wingdings hand or zodiac sign is none of those, so they either
+            ignore the symbols, misread them as punctuation, or return a confident jumble. They
+            also upload your image to a server for processing. A dedicated Wingdings image
+            translator works the other way round: it knows the four symbol tables in advance,
+            matches each glyph in your picture against them, and does it all locally in your
+            browser. For symbol text, a specialist beats a generalist every time.
+          </p>
+        </section>
+
+        <section className="mt-14 rounded-2xl border border-zinc-800 bg-zinc-900 p-6 shadow-sm">
+          <h2 className="text-xl font-bold text-zinc-100">Decoding old documents, scans and archives</h2>
+          <p className="mt-3 text-sm leading-relaxed text-zinc-400">
+            Wingdings was everywhere in 1990s and 2000s documents — decorative dividers,
+            checkbox lists, symbol bullets, whole joke messages typed in the font. When those
+            files survive only as scans or screenshots, the text is locked inside the picture.
+            This decoder unlocks it: scan or photograph the page straight-on, crop to the
+            symbol lines, and read the English back. Checkbox lists are a classic case — the
+            empty and ticked box glyphs decode to their original keys, so an old form becomes
+            editable text again instead of a dead image. For a single stubborn symbol, the{" "}
+            <Link href="/wingdings-alphabet-chart/" className="font-semibold text-indigo-400 hover:underline">
+              character map
+            </Link>{" "}
+            identifies it by eye.
+          </p>
+        </section>
+
         <div className="mt-14">
           <PageFaq items={FAQS} />
         </div>
