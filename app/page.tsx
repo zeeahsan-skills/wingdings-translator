@@ -56,14 +56,16 @@ export default function Home() {
             FREE FOREVER · NO SIGN-UP · INSTANT
           </p>
           <h1
-            className="font-title mx-auto mt-5 max-w-3xl text-5xl font-extrabold tracking-tight sm:text-6xl lg:text-7xl"
-            aria-label="Wingdings Translator"
+            className="font-title mx-auto mt-5 whitespace-nowrap text-[clamp(0.95rem,3.6vw,2.5rem)] font-extrabold tracking-tight"
+            aria-label="Wingdings Translator — Convert and Decode Symbols"
           >
-            {"Wingdings Translator".split(" ").map((word, wi) => (
+            {"Wingdings Translator — Convert & Decode Symbols".split(" ").map((word, wi, words) => {
+              const startIdx = words.slice(0, wi).join(" ").length + (wi > 0 ? 1 : 0);
+              return (
               <Fragment key={wi}>
                 <span className="inline-block whitespace-nowrap">
                   {word.split("").map((ch, i) => {
-                  const idx = wi === 0 ? i : "Wingdings".length + 1 + i;
+                  const idx = startIdx + i;
                   return (
                     <span
                       key={i}
@@ -71,7 +73,7 @@ export default function Home() {
                       className="animate-letter-jerk text-gradient-flow-letter"
                       style={
                         {
-                          animationDelay: `${0.15 + idx * 0.11}s`,
+                          animationDelay: `${0.15 + idx * 0.05}s`,
                           "--i": idx,
                         } as React.CSSProperties
                       }
@@ -81,9 +83,10 @@ export default function Home() {
                   );
                   })}
                 </span>
-                {wi === 0 ? " " : null}
+                {wi < words.length - 1 ? " " : null}
               </Fragment>
-            ))}
+              );
+            })}
           </h1>
           <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-zinc-400">
             This free online Wingdings translator and generator converts English into Wingdings
