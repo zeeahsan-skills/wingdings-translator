@@ -87,6 +87,12 @@ export default function TermsPage() {
           Please do not send confidential information by email; the tools themselves never ask
           for any.
         </p>
+        <h2 className="text-xl font-bold text-zinc-100">Severability and waiver</h2>
+        <p>
+          If a court finds any part of these terms invalid, the remaining parts stay in full
+          effect. Our not enforcing a provision on one occasion does not waive the right to
+          enforce it later. Headings are for convenience only and do not affect interpretation.
+        </p>
         <h2 className="text-xl font-bold text-zinc-100">Contact</h2>
         <p>
           Questions about these terms: <a className="text-indigo-400 underline" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>

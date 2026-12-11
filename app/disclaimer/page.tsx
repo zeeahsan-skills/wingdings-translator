@@ -67,6 +67,12 @@ export default function DisclaimerPage() {
           the privacy policy will be updated to explain any cookies involved before they are
           set. Advertisements, if present, do not imply endorsement of the advertised products.
         </p>
+        <h2 className="text-xl font-bold text-zinc-100">Corrections</h2>
+        <p>
+          If you spot an error in a mapping, a guide, or this disclaimer, tell us through the
+          contact page. Verified corrections are applied promptly — accuracy is the whole
+          point of a translator, and reader reports have fixed real mistakes before.
+        </p>
         <h2 className="text-xl font-bold text-zinc-100">Contact</h2>
         <p>
           Questions about this disclaimer: <a className="text-indigo-400 underline" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>

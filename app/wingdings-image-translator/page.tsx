@@ -56,6 +56,10 @@ const FAQS = [
     q: "Can I decode Wingdings from a video or GIF?",
     a: "Not directly — pause the video on a clear frame, take a screenshot, and upload that. A still frame with sharp symbols decodes the same way as any other screenshot.",
   },
+  {
+    q: "Can I decode the same image in more than one font?",
+    a: "Yes — decode it, change the font selector, and decode again. Comparing the four results is the fastest way to identify which font a mystery message was written in: only the correct font produces readable English, the others produce gibberish.",
+  },
 ];
 
 export default function WingdingsImageTranslatorPage() {
