@@ -11,7 +11,7 @@ import WebAppJsonLd from "@/components/WebAppJsonLd";
 export const metadata: Metadata = {
   title: "Webdings Translator — Free & Instant",
   description:
-    "Free Webdings translator and generator: turn English into Webdings web-style icons with live conversion, copy button and no sign-up.",
+    "Free Webdings translator: convert English to Webdings icons and decode Webdings symbols back to English. Live conversion, click-to-copy chart, no sign-up.",
   alternates: { canonical: "/webdings-translator" },
   openGraph: pageOpenGraph("/webdings-translator"),
 };
@@ -28,6 +28,14 @@ const FAQS = [
   {
     q: "Can I decode Webdings symbols to English?",
     a: "Yes. Look each symbol up on the Webdings alphabet chart — every symbol is listed with the key that produces it, so you can read the letters off one by one.",
+  },
+  {
+    q: "Does Webdings work on phones and in chat apps?",
+    a: "The symbols copied from this page are Unicode characters, so they paste into most chat apps and documents. Display depends on the receiving device’s fonts — a few pictograms may show as boxes on systems without a matching set. The PNG download in the main translator avoids the problem entirely.",
+  },
+  {
+    q: "Is this Webdings translator free?",
+    a: "Yes — completely free, with no sign-up and no limits. Conversion runs in your browser, so your text is never uploaded anywhere.",
   },
 ];
 
@@ -76,13 +84,59 @@ export default function WebdingsPage() {
         </p>
       </section>
 
-      <div className="cv-section mt-14">
-        <SymbolReference defaultFilter="webdings" />
-      </div>
+      <section className="mt-14 rounded-2xl border border-zinc-800 bg-zinc-900 p-6 shadow-sm">
+        <h2 className="text-xl font-bold text-zinc-100">English to Webdings — convert text to symbols</h2>
+        <p className="mt-3 text-sm leading-relaxed text-zinc-400">
+          Type or paste your English into the Webdings translator above and the symbols appear
+          live, letter by letter — no button to press and nothing to install. Whole sentences
+          and paragraphs convert at once, and the copy button puts the finished symbols on
+          your clipboard ready for chats, bios, documents and posts. Webdings is especially
+          handy for retro web design, icon-style decoration, and messages that need a little picture instead of a word.
+        </p>
+      </section>
+
+      <section className="mt-14 rounded-2xl border border-zinc-800 bg-zinc-900 p-6 shadow-sm">
+        <h2 className="text-xl font-bold text-zinc-100">Webdings to English — decode Webdings symbols</h2>
+        <p className="mt-3 text-sm leading-relaxed text-zinc-400">
+          Reading a Webdings message works in reverse: press the Swap button above the tool,
+          paste the symbols in, and the English text appears as you type. Because every font
+          in the family maps keys differently, decoding with the wrong font produces
+          nonsense — if a message will not read cleanly here, try it in the 
+          <Link href="/" className="font-semibold text-indigo-400 hover:underline">
+            main translator
+          </Link> 
+          and switch fonts until readable English appears. For symbols trapped in a
+          screenshot, the 
+          <Link href="/wingdings-image-translator/" className="font-semibold text-indigo-400 hover:underline">
+            image translator
+          </Link> 
+          reads the picture for you.
+        </p>
+      </section>
+
+      <section className="mt-14 rounded-2xl border border-zinc-800 bg-zinc-900 p-6 shadow-sm">
+        <h2 className="text-xl font-bold text-zinc-100">What symbols does Webdings include?</h2>
+        <p className="mt-3 text-sm leading-relaxed text-zinc-400">
+          The Webdings set is built around transport and travel icons, buildings, media controls, weather and everyday objects drawn as clean pictograms. Every symbol is listed in the chart
+          below with the keyboard key that produces it — click any card to copy that single
+          symbol, or use the search box to find one by name. The full family chart, covering
+          all four fonts side by side, lives on the 
+          <Link href="/wingdings-alphabet-chart/" className="font-semibold text-indigo-400 hover:underline">
+            Wingdings alphabet chart
+          </Link> 
+          page.
+        </p>
+      </section>
 
       <div className="mt-14">
         <PageFaq items={FAQS} />
       </div>
+
+      <div className="cv-section mt-14">
+        <SymbolReference defaultFilter="webdings" />
+      </div>
+
+
     </div>
     </>
   );
