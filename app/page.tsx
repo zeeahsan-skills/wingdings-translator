@@ -11,11 +11,11 @@ import SymbolField from "@/components/SymbolField";
 import SymbolTicker from "@/components/SymbolTicker";
 import Faq from "@/components/Faq";
 import WebAppJsonLd from "@/components/WebAppJsonLd";
-import { SITE_NAME, SITE_TAGLINE } from "@/lib/site";
+import { SITE_NAME } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: `${SITE_NAME} — English to Wingdings Converter`,
-  description: SITE_TAGLINE,
+  title: `${SITE_NAME} — Convert & Decode Symbols Online`,
+  description: "Free Wingdings translator to convert English to Wingdings symbols and decode Wingdings back to English. Supports Wingdings 1, 2, 3 and Webdings. No sign-up.",
 };
 
 export default function Home() {
@@ -25,6 +25,23 @@ export default function Home() {
         name="Wingdings Translator"
         path="/"
         description="Free online Wingdings translator: convert English text to Wingdings, Wingdings 2, Wingdings 3 and Webdings symbols instantly. No sign-up."
+      />
+      <script
+        type="application/ld+json"
+        dangerouslySetInnerHTML={{
+          __html: JSON.stringify({
+            "@context": "https://schema.org",
+            "@type": "HowTo",
+            name: "How to use the Wingdings translator",
+            description: "Convert English text to Wingdings symbols, or decode Wingdings back to English, in four steps.",
+            step: [
+              { "@type": "HowToStep", name: "Type your text", text: "Type or paste your text into the Wingdings translator's input box at the top of this page." },
+              { "@type": "HowToStep", name: "Pick a font", text: "Choose Wingdings 1, Wingdings 2, Wingdings 3 or Webdings. Use the Swap button if you want to decode symbols back to English instead." },
+              { "@type": "HowToStep", name: "Watch it convert", text: "Symbols appear live as you type — every character is converted instantly." },
+              { "@type": "HowToStep", name: "Copy and paste", text: "Hit Copy result and paste your symbols anywhere — chats, bios, documents or posts." },
+            ],
+          }),
+        }}
       />
       {/* Hero — a living cipher universe */}
       <div className="relative overflow-hidden py-14 text-center sm:py-20">
@@ -39,14 +56,16 @@ export default function Home() {
             FREE FOREVER · NO SIGN-UP · INSTANT
           </p>
           <h1
-            className="font-title mx-auto mt-5 max-w-3xl text-5xl font-extrabold tracking-tight sm:text-6xl lg:text-7xl"
-            aria-label="Wingdings Translator"
+            className="font-title mx-auto mt-5 whitespace-nowrap text-[clamp(0.95rem,3.6vw,2.5rem)] font-extrabold tracking-tight"
+            aria-label="Wingdings Translator — Convert and Decode Symbols"
           >
-            {"Wingdings Translator".split(" ").map((word, wi) => (
+            {"Wingdings Translator — Convert & Decode Symbols".split(" ").map((word, wi, words) => {
+              const startIdx = words.slice(0, wi).join(" ").length + (wi > 0 ? 1 : 0);
+              return (
               <Fragment key={wi}>
                 <span className="inline-block whitespace-nowrap">
                   {word.split("").map((ch, i) => {
-                  const idx = wi === 0 ? i : "Wingdings".length + 1 + i;
+                  const idx = startIdx + i;
                   return (
                     <span
                       key={i}
@@ -54,7 +73,7 @@ export default function Home() {
                       className="animate-letter-jerk text-gradient-flow-letter"
                       style={
                         {
-                          animationDelay: `${0.15 + idx * 0.11}s`,
+                          animationDelay: `${0.15 + idx * 0.05}s`,
                           "--i": idx,
                         } as React.CSSProperties
                       }
@@ -64,9 +83,10 @@ export default function Home() {
                   );
                   })}
                 </span>
-                {wi === 0 ? " " : null}
+                {wi < words.length - 1 ? " " : null}
               </Fragment>
-            ))}
+              );
+            })}
           </h1>
           <p className="mx-auto mt-5 max-w-2xl text-lg leading-relaxed text-zinc-400">
             This free online Wingdings translator and generator converts English into Wingdings
@@ -94,15 +114,6 @@ export default function Home() {
         </div>
         <div className="cv-section">
           <PracticeMode />
-        </div>
-        <div className="cv-section">
-          <SymbolReference />
-        </div>
-        <div className="cv-section">
-          <CompatibilityGuide />
-        </div>
-        <div className="cv-section">
-          <Faq />
         </div>
 
         <section aria-label="What is a Wingdings translator" className="bento-card rounded-3xl border border-zinc-800 bg-zinc-900/70 p-6 shadow-sm backdrop-blur sm:p-8">
@@ -149,10 +160,46 @@ export default function Home() {
           </p>
         </section>
 
+        <section aria-label="Wingdings to English decoder" className="bento-card rounded-3xl border border-zinc-800 bg-zinc-900/70 p-6 shadow-sm backdrop-blur sm:p-8">
+          <h2 className="font-display text-xl font-bold text-zinc-100">Wingdings to English — decode any symbol message</h2>
+          <p className="mt-3 text-sm leading-relaxed text-zinc-400">
+            Got a message written in symbols and want to read it? This Wingdings translator works in reverse too. Press the Swap button above the tool, paste the Wingdings symbols in, and the English text appears as you type — the same letter-by-letter mapping, run backwards. It is the fastest way to read a secret note, a puzzle answer, or a line of W. D. Gaster dialogue from Undertale.
+          </p>
+          <p className="mt-3 text-sm leading-relaxed text-zinc-400">
+            Two honest limits are worth knowing. First, a few symbols can come from more than one key, so the decoder flags ambiguous characters instead of guessing silently. Second, if your symbols are trapped in a screenshot or photo rather than selectable text, use the <Link href="/wingdings-image-translator/" className="font-semibold text-indigo-400 hover:underline">Wingdings image translator</Link> — it reads the picture and hands you editable English. For Gaster&apos;s lines specifically, the <Link href="/gaster-translator/" className="font-semibold text-indigo-400 hover:underline">Gaster translator</Link> is tuned for exactly that job.
+          </p>
+        </section>
+
         <section aria-label="Which Wingdings font to use" className="bento-card rounded-3xl border border-zinc-800 bg-zinc-900/70 p-6 shadow-sm backdrop-blur sm:p-8">
           <h2 className="font-display text-xl font-bold text-zinc-100">Which font should the Wingdings translator use?</h2>
           <p className="mt-3 text-sm leading-relaxed text-zinc-400">
             The four fonts are separate alphabets, not versions of one another, and the Wingdings translator handles each one natively. Wingdings 1 is the classic 1990 set — hands, faces, zodiac and office icons — and the one most people picture when they search for a Wingdings translator. Wingdings 2 adds stationery and circled numbers, Wingdings 3 is almost all arrows and keyboard keys, and Webdings is the web-era pictogram font. Not sure which font produced a message you received? Compare mode runs the same text through all four in this Wingdings translator at once.
+          </p>
+        </section>
+
+        <section aria-label="Wingdings 1 vs 2 vs 3" className="bento-card rounded-3xl border border-zinc-800 bg-zinc-900/70 p-6 shadow-sm backdrop-blur sm:p-8">
+          <h2 className="font-display text-xl font-bold text-zinc-100">Wingdings 1 vs Wingdings 2 vs Wingdings 3 — what is the difference?</h2>
+          <p className="mt-3 text-sm leading-relaxed text-zinc-400">
+            Despite the numbering, the three Wingdings fonts are not upgrades of each other — each is a separate symbol set with its own key map, which is why this Wingdings translator treats them as four independent converters (Webdings included):
+          </p>
+          <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-zinc-400">
+            <li><strong className="text-zinc-200">Wingdings 1</strong> (1990) — the famous one: hands, faces, zodiac signs, office and religious symbols. If a message looks like classic Wingdings, it is almost certainly this set.</li>
+            <li><strong className="text-zinc-200">Wingdings 2</strong> — stationery and ornaments: envelopes, pencils, circled numbers and ballot-box marks. Popular for checklists and documents.</li>
+            <li><strong className="text-zinc-200">Wingdings 3</strong> — nearly all arrows, triangles and keyboard-key symbols, made for diagrams and directions.</li>
+            <li><strong className="text-zinc-200">Webdings</strong> — a later Microsoft pictogram font (transport, buildings, media controls) often grouped with Wingdings but a different map entirely.</li>
+          </ul>
+          <p className="mt-3 text-sm leading-relaxed text-zinc-400">
+            Because the maps differ, decoding with the wrong font produces nonsense. If a pasted message will not read cleanly, try the same symbols in each variant above — the right one reveals readable English immediately.
+          </p>
+        </section>
+
+        <section aria-label="Wingdings vs emoji" className="bento-card rounded-3xl border border-zinc-800 bg-zinc-900/70 p-6 shadow-sm backdrop-blur sm:p-8">
+          <h2 className="font-display text-xl font-bold text-zinc-100">Wingdings vs emoji — what is the difference?</h2>
+          <p className="mt-3 text-sm leading-relaxed text-zinc-400">
+            They look like cousins, but they work very differently. Emoji are standardised Unicode characters: a 😀 is the same character on every phone and computer, usually shown in colour, and it survives copy-paste anywhere. Wingdings symbols are pictures drawn by a font — underneath, the character is still an ordinary letter key, so the symbol only appears where the Wingdings font (or a matching symbol set) is available. Paste Wingdings into an app without the font and your message can turn back into plain letters or empty boxes.
+          </p>
+          <p className="mt-3 text-sm leading-relaxed text-zinc-400">
+            That quirk is also the fun of it: Wingdings works like a code. Anyone can read an emoji, but a Wingdings message needs the chart — or this Wingdings translator — to decode. For decoration that must display everywhere, emoji win; for puzzles, secret notes and retro style, Wingdings still has no rival.
           </p>
         </section>
 
@@ -173,6 +220,16 @@ export default function Home() {
             <li><strong className="text-zinc-200">Private by design.</strong> All conversion runs locally in your browser. Nothing is uploaded, stored or tracked.</li>
           </ul>
         </section>
+
+        <div className="cv-section">
+          <CompatibilityGuide />
+        </div>
+        <div className="cv-section">
+          <Faq />
+        </div>
+        <div className="cv-section">
+          <SymbolReference />
+        </div>
 
         <nav aria-label="More translators" className="bento-card rounded-3xl border border-zinc-800 bg-zinc-900/70 p-6 shadow-sm backdrop-blur sm:p-8">
           <h2 className="font-display text-xl font-bold text-zinc-100">More Wingdings tools</h2>
