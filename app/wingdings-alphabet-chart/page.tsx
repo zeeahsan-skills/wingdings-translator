@@ -3,6 +3,7 @@ import Link from "next/link";
 import SymbolReference from "@/components/SymbolReference";
 import AnimatedTitle from "@/components/AnimatedTitle";
 import PageFaq from "@/components/PageFaq";
+import RelatedLinks from "@/components/RelatedLinks";
 import { pageOpenGraph } from "@/lib/site";
 import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
 import WebAppJsonLd from "@/components/WebAppJsonLd";
@@ -165,6 +166,16 @@ export default function AlphabetChartPage() {
       </section>
 
       <div className="mt-14">
+        <RelatedLinks
+          links={[
+            { href: "/", label: "Wingdings Translator", desc: "Convert English to Wingdings and decode symbols back to English." },
+            { href: "/wingdings-2-translator/", label: "Wingdings 2 Translator", desc: "Stationery, circled numbers and the second symbol font." },
+            { href: "/wingdings-3-translator/", label: "Wingdings 3 Translator", desc: "Arrows, keyboard keys and the third symbol font." },
+            { href: "/webdings-translator/", label: "Webdings Translator", desc: "Transport, buildings and media-control pictograms." },
+            { href: "/wingdings-image-translator/", label: "Wingdings Image Translator", desc: "Decode Wingdings from a screenshot or photo." },
+            { href: "/how-to-write-in-wingdings/", label: "How to Write in Wingdings", desc: "Step-by-step guide for Word, docs and chats." },
+          ]}
+        />
         <PageFaq items={FAQS} />
       </div>
     </div>

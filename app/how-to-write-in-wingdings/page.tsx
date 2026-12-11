@@ -3,6 +3,7 @@ import Link from "next/link";
 import CompatibilityGuide from "@/components/CompatibilityGuide";
 import AnimatedTitle from "@/components/AnimatedTitle";
 import PageFaq from "@/components/PageFaq";
+import RelatedLinks from "@/components/RelatedLinks";
 import { pageOpenGraph } from "@/lib/site";
 import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
 
@@ -144,6 +145,14 @@ export default function HowToWritePage() {
           </p>
         </section>
 
+        <RelatedLinks
+          links={[
+            { href: "/how-to-speak-wingdings/", label: "How to Speak Wingdings", desc: "Read the symbols other people send you." },
+            { href: "/webdings-vs-wingdings/", label: "Webdings vs Wingdings", desc: "Pick the right symbol font before you write." },
+            { href: "/gaster-translator/", label: "Gaster Translator", desc: "Write secret messages in Gaster's font." },
+            { href: "/wingdings-image-translator/", label: "Wingdings Image Translator", desc: "Turn a picture of symbols back into English." },
+          ]}
+        />
         <PageFaq items={FAQS} />
       </div>
     </div>

@@ -3,6 +3,7 @@ import Link from "next/link";
 import ImageTranslator from "@/components/ImageTranslator";
 import AnimatedTitle from "@/components/AnimatedTitle";
 import PageFaq from "@/components/PageFaq";
+import RelatedLinks from "@/components/RelatedLinks";
 import { pageOpenGraph } from "@/lib/site";
 import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
 import WebAppJsonLd from "@/components/WebAppJsonLd";
@@ -425,7 +426,15 @@ export default function WingdingsImageTranslatorPage() {
         </section>
 
         <div className="mt-14">
-          <PageFaq items={FAQS} />
+          <RelatedLinks
+          links={[
+            { href: "/wingdings-2-translator/", label: "Wingdings 2 Translator", desc: "Decode Wingdings 2 text by typing or pasting." },
+            { href: "/wingdings-3-translator/", label: "Wingdings 3 Translator", desc: "Decode Wingdings 3 arrows and keys." },
+            { href: "/webdings-translator/", label: "Webdings Translator", desc: "Decode Webdings pictograms." },
+            { href: "/how-to-speak-wingdings/", label: "How to Speak Wingdings", desc: "Learn what the symbols mean." },
+          ]}
+        />
+        <PageFaq items={FAQS} />
         </div>
       </div>
     </>

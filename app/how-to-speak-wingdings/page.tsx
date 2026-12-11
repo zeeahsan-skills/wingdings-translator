@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import AnimatedTitle from "@/components/AnimatedTitle";
 import PageFaq from "@/components/PageFaq";
+import RelatedLinks from "@/components/RelatedLinks";
 import { pageOpenGraph } from "@/lib/site";
 import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
 
@@ -172,6 +173,14 @@ export default function HowToSpeakPage() {
           </p>
         </section>
 
+        <RelatedLinks
+          links={[
+            { href: "/webdings-vs-wingdings/", label: "Webdings vs Wingdings", desc: "How the symbol fonts differ and which one you are looking at." },
+            { href: "/wingdings-2-translator/", label: "Wingdings 2 Translator", desc: "Decode the second font's symbols." },
+            { href: "/wingdings-3-translator/", label: "Wingdings 3 Translator", desc: "Decode arrows and keyboard-key symbols." },
+            { href: "/webdings-translator/", label: "Webdings Translator", desc: "Decode pictograms like planes, trains and clocks." },
+          ]}
+        />
         <PageFaq items={FAQS} />
       </div>
     </div>

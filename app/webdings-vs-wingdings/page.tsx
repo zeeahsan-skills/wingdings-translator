@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import AnimatedTitle from "@/components/AnimatedTitle";
 import PageFaq from "@/components/PageFaq";
+import RelatedLinks from "@/components/RelatedLinks";
 import { pageOpenGraph } from "@/lib/site";
 import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
 
@@ -184,6 +185,14 @@ export default function WebdingsVsWingdingsPage() {
           </p>
         </section>
 
+        <RelatedLinks
+          links={[
+            { href: "/gaster-translator/", label: "Gaster Translator", desc: "The Undertale fan favourite, decoded." },
+            { href: "/how-to-speak-wingdings/", label: "How to Speak Wingdings", desc: "What each Wingdings symbol means." },
+            { href: "/wingdings-alphabet-chart/", label: "Wingdings Alphabet Chart", desc: "The full A-Z symbol chart with copy buttons." },
+            { href: "/", label: "Wingdings Translator", desc: "Convert and decode Wingdings 1 instantly." },
+          ]}
+        />
         <PageFaq items={FAQS} />
       </div>
     </div>
