@@ -138,6 +138,40 @@ export default function HowToSpeakPage() {
           </p>
         </section>
 
+        <section aria-label="Reading Wingdings aloud" className="rounded-2xl border border-zinc-800 bg-zinc-900 p-6 shadow-sm">
+          <h2 className="text-xl font-bold text-zinc-100">Reading Wingdings aloud, symbol by symbol</h2>
+          <p className="mt-3 text-sm leading-relaxed text-zinc-400">
+            There is one sense in which people really do vocalise Wingdings: naming the
+            pictures. Reading a message as &ldquo;hand, star, flag, droplet&rdquo; is how fans
+            describe Gaster lines to each other, how teachers dictate symbol worksheets, and
+            how puzzle hunts pass messages over voice chat. It is slow, but it is unambiguous —
+            every glyph has a recognisable picture, and the{" "}
+            <Link href="/wingdings-alphabet-chart/" className="font-semibold text-indigo-400 hover:underline">
+              alphabet chart
+            </Link>{" "}
+            lists each symbol beside its key so a listener can write the letters down.
+          </p>
+          <p className="mt-3 text-sm leading-relaxed text-zinc-400">
+            If you try it, agree on names first. Is that a &ldquo;peace hand&rdquo; or a
+            &ldquo;victory hand&rdquo;? Ambiguity is the enemy, which is why serious symbol
+            readers skip the pictures entirely and decode to letters. The pictures are the
+            costume; the letters are the message.
+          </p>
+        </section>
+
+        <section aria-label="Secret code conversations" className="rounded-2xl border border-zinc-800 bg-zinc-900 p-6 shadow-sm">
+          <h2 className="text-xl font-bold text-zinc-100">Holding a whole conversation in Wingdings</h2>
+          <p className="mt-3 text-sm leading-relaxed text-zinc-400">
+            Friend groups and fan communities sometimes run entire chats in Wingdings — every
+            message encoded, every reply decoded by hand or with the translator&apos;s Swap mode.
+            It works because the code is a simple substitution: no keys to exchange, no grammar
+            to learn, just a chart both sides share. Keep messages short, stick to Wingdings 1,
+            and expect lowercase to flow faster than uppercase, whose glyphs look more alike.
+            It is not encryption and protects nothing — anyone with a chart can read it — but
+            as a shared in-joke, few codes are as charming.
+          </p>
+        </section>
+
         <PageFaq items={FAQS} />
       </div>
     </div>

@@ -151,6 +151,39 @@ export default function WebdingsVsWingdingsPage() {
           </p>
         </section>
 
+        <section aria-label="History of both fonts" className="rounded-2xl border border-zinc-800 bg-zinc-900 p-6 shadow-sm">
+          <h2 className="text-xl font-bold text-zinc-100">A short history of both fonts</h2>
+          <p className="mt-3 text-sm leading-relaxed text-zinc-400">
+            Wingdings came from the print world: Charles Bigelow and Kris Holmes drew Lucida
+            Icons, Arrows and Stars in 1990, Microsoft licensed the designs, and the combined
+            font shipped with Windows 3.1 in 1992 — then with nearly every Windows since.
+            Wingdings 2 and 3 followed as companion sets. Webdings was a web-era answer to a
+            web-era problem: in 1997, pages needed small pictograms that loaded instantly, and
+            a font full of icons was lighter than image files. Both fonts survived into the
+            Unicode era as symbol approximations, which is why you can copy their glyphs into
+            modern apps at all.
+          </p>
+        </section>
+
+        <section aria-label="Converting between fonts" className="rounded-2xl border border-zinc-800 bg-zinc-900 p-6 shadow-sm">
+          <h2 className="text-xl font-bold text-zinc-100">Converting a message from one font to the other</h2>
+          <p className="mt-3 text-sm leading-relaxed text-zinc-400">
+            There is no direct symbol-to-symbol conversion, because the fonts do not share a
+            map — but going through English takes seconds. Decode the message with the font it
+            was written in, using Swap mode in the{" "}
+            <Link href="/webdings-translator/" className="font-semibold text-indigo-400 hover:underline">
+              Webdings translator
+            </Link>{" "}
+            or the{" "}
+            <Link href="/" className="font-semibold text-indigo-400 hover:underline">
+              main translator
+            </Link>
+            , then encode the same English in the other font. The words never change; only the
+            costume does. This is also the reliable way to check a doubtful decode: re-encode
+            your English and confirm the symbols match the original.
+          </p>
+        </section>
+
         <PageFaq items={FAQS} />
       </div>
     </div>

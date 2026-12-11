@@ -59,6 +59,26 @@ export default function TermsPage() {
           this page, with the date above. Continued use of the site after a change means you
           accept the updated terms.
         </p>
+        <h2 className="text-xl font-bold text-zinc-100">Your content</h2>
+        <p>
+          Text and images you process with the tools remain yours. Because conversion happens
+          in your browser, we never receive, store, or claim any rights over what you type,
+          paste, or upload. Symbols you copy may be used anywhere, including commercially —
+          though the underlying font designs remain the property of their respective owners.
+        </p>
+        <h2 className="text-xl font-bold text-zinc-100">Availability</h2>
+        <p>
+          We aim to keep the tools online and working, but the service is free and provided
+          without any guarantee of uptime. Features may be added, changed, or removed as the
+          site evolves; the core translators and charts are the priority and are not removed
+          lightly.
+        </p>
+        <h2 className="text-xl font-bold text-zinc-100">Governing principles</h2>
+        <p>
+          These terms are intended to be read plainly and fairly. If any part of them is found
+          unenforceable, the rest continues to apply. Nothing here limits rights you have under
+          consumer-protection law in your own country.
+        </p>
         <h2 className="text-xl font-bold text-zinc-100">Contact</h2>
         <p>
           Questions about these terms: <a className="text-indigo-400 underline" href={`mailto:${CONTACT_EMAIL}`}>{CONTACT_EMAIL}</a>

@@ -5,7 +5,7 @@ import AnimatedTitle from "@/components/AnimatedTitle";
 
 export const metadata: Metadata = {
   title: "About",
-  description: `About ${SITE_NAME}: a free Wingdings, Wingdings 2, Wingdings 3 and Webdings translator with image decoding, symbol charts and guides — how it works and how its mappings were verified.`,
+  description: `About ${SITE_NAME}: a free translator for Wingdings 1, 2, 3 and Webdings, with image decoding, symbol charts and guides.`,
   alternates: { canonical: "/about" },
   openGraph: pageOpenGraph("/about"),
 };

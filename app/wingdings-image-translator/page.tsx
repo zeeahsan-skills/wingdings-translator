@@ -40,6 +40,22 @@ const FAQS = [
     q: "How do I translate Wingdings from an image to text?",
     a: "Upload the image (or paste a screenshot), choose the font it was written in, and the decoder reads the symbols and shows the English text in an editable box. Copy it with one click, or open it in the main translator to keep working with it.",
   },
+  {
+    q: "Can it decode a photo of a printed Wingdings worksheet?",
+    a: "Yes, if the photo is straight, sharp and well lit. Fill the frame with the symbol text, avoid shadows and glare, and crop out the rest of the page. Printed symbols are usually large and clean, which the decoder likes — tilted or blurry photos are where mistakes creep in.",
+  },
+  {
+    q: "What image formats and sizes work?",
+    a: "PNG, JPG and WebP all work, whether you upload, drag and drop, or paste from the clipboard. Bigger is generally better: a screenshot at your screen\u2019s full resolution gives the decoder clean edges to match. Very small images, under a few hundred pixels wide, may blur similar symbols together.",
+  },
+  {
+    q: "The decode looks like gibberish. What went wrong?",
+    a: "Almost always the font. Each of the four fonts maps keys to different symbols, so decoding a Webdings picture as Wingdings 1 produces nonsense. Switch the font selector and decode again — the right font reveals readable English immediately. If every font fails, the image is probably too blurry or contains mixed fonts.",
+  },
+  {
+    q: "Can I decode Wingdings from a video or GIF?",
+    a: "Not directly — pause the video on a clear frame, take a screenshot, and upload that. A still frame with sharp symbols decodes the same way as any other screenshot.",
+  },
 ];
 
 export default function WingdingsImageTranslatorPage() {
@@ -264,6 +280,112 @@ export default function WingdingsImageTranslatorPage() {
               how-to guide
             </Link>{" "}
             explains how to type in Wingdings in Word, Google Docs and on your phone.
+          </p>
+        </section>
+
+        <section className="mt-14 rounded-2xl border border-zinc-800 bg-zinc-900 p-6 shadow-sm">
+          <h2 className="text-xl font-bold text-zinc-100">How to screenshot Wingdings on any device</h2>
+          <p className="mt-3 text-sm leading-relaxed text-zinc-400">
+            A clean screenshot is the single biggest factor in an accurate decode, so it is
+            worth taking a good one. On <strong className="text-zinc-200">Windows</strong>, press
+            Win+Shift+S and drag a box tightly around the symbol text — the capture lands on
+            your clipboard, ready to paste straight into the tool above with Ctrl+V. On a{" "}
+            <strong className="text-zinc-200">Mac</strong>, Cmd+Shift+4 does the same job. On{" "}
+            <strong className="text-zinc-200">iPhone</strong>, press Side Button + Volume Up, then
+            tap the thumbnail to crop before saving. On{" "}
+            <strong className="text-zinc-200">Android</strong>, Power + Volume Down captures the
+            screen, and most gallery apps can crop it afterwards.
+          </p>
+          <p className="mt-3 text-sm leading-relaxed text-zinc-400">
+            Whatever the device, crop to the symbols and nothing else. Username bars, chat
+            bubbles, game HUD elements and decorative borders are all noise the decoder has to
+            ignore. If the symbols are small on screen, zoom in before capturing — bigger
+            glyphs match more reliably than small ones, and a screenshot taken at full
+            resolution always beats a photo of a screen.
+          </p>
+        </section>
+
+        <section className="mt-14 rounded-2xl border border-zinc-800 bg-zinc-900 p-6 shadow-sm">
+          <h2 className="text-xl font-bold text-zinc-100">Decoding each font from an image</h2>
+          <p className="mt-3 text-sm leading-relaxed text-zinc-400">
+            The font selector is not decoration — it decides which symbol table your picture is
+            matched against, and the four fonts disagree about almost every key.{" "}
+            <strong className="text-zinc-200">Wingdings 1</strong> is the default and the right
+            choice for classic messages and Gaster screenshots: hands, faces and zodiac signs.{" "}
+            <strong className="text-zinc-200">Wingdings 2</strong> pictures lean on stationery,
+            circled numbers and ballot boxes, common in documents and worksheets.{" "}
+            <strong className="text-zinc-200">Wingdings 3</strong> is nearly all arrows and
+            keyboard keys, so a picture full of arrows is a strong hint.{" "}
+            <strong className="text-zinc-200">Webdings</strong> pictograms — planes, buildings,
+            media controls — look tidier and more icon-like than the others.
+          </p>
+          <p className="mt-3 text-sm leading-relaxed text-zinc-400">
+            Not sure which font your picture uses? Decode it once per font and compare. The
+            correct font produces readable English; the wrong ones produce confident-looking
+            gibberish. Thirty seconds of trial beats guessing, and the{" "}
+            <Link href="/webdings-vs-wingdings/" className="font-semibold text-indigo-400 hover:underline">
+              Webdings vs Wingdings guide
+            </Link>{" "}
+            explains how to tell the sets apart by eye.
+          </p>
+        </section>
+
+        <section className="mt-14 rounded-2xl border border-zinc-800 bg-zinc-900 p-6 shadow-sm">
+          <h2 className="text-xl font-bold text-zinc-100">A worked example, start to finish</h2>
+          <p className="mt-3 text-sm leading-relaxed text-zinc-400">
+            Say a friend sends you a screenshot of a symbol message in a chat. First, crop the
+            screenshot to just the symbols — in most chat apps you can long-press or right-click
+            the image to save it, then crop in your gallery. Second, open this page and leave
+            the font on Wingdings 1, since most casual messages use the classic set. Third,
+            paste or upload the cropped image. The decoder separates the picture into single
+            symbols, matches each against the Wingdings 1 table, and shows the English in an
+            editable box, along with a count of any symbols it flagged as uncertain.
+          </p>
+          <p className="mt-3 text-sm leading-relaxed text-zinc-400">
+            Finally, read the result like a proofreader. If one letter looks wrong — a name
+            spelled oddly, a word that almost makes sense — it is probably a look-alike symbol
+            that swapped. Fix it in the box, or open the text in the main translator and
+            re-encode it: if your corrected version produces the same symbols as the picture,
+            you have the message exactly right.
+          </p>
+        </section>
+
+        <section className="mt-14 rounded-2xl border border-zinc-800 bg-zinc-900 p-6 shadow-sm">
+          <h2 className="text-xl font-bold text-zinc-100">Common mistakes that ruin a decode</h2>
+          <ul className="mt-3 list-disc space-y-2 pl-5 text-sm leading-relaxed text-zinc-400">
+            <li><strong className="text-zinc-200">Wrong font selected.</strong> The number one cause of gibberish results. Try each font before blaming the image.</li>
+            <li><strong className="text-zinc-200">Too much in the frame.</strong> Chat bubbles, avatars and game interfaces confuse the symbol splitter. Crop tight.</li>
+            <li><strong className="text-zinc-200">Tiny symbols.</strong> If each glyph is only a few pixels tall, similar shapes merge. Zoom in and re-capture.</li>
+            <li><strong className="text-zinc-200">Photos of screens.</strong> Moire patterns, glare and tilt all degrade the match. A real screenshot is always better.</li>
+            <li><strong className="text-zinc-200">Mixed fonts in one image.</strong> Decode each part separately with its own font selected.</li>
+            <li><strong className="text-zinc-200">Trusting the first result blindly.</strong> Check the uncertain-symbol count and proofread names and numbers.</li>
+          </ul>
+        </section>
+
+        <section className="mt-14 rounded-2xl border border-zinc-800 bg-zinc-900 p-6 shadow-sm">
+          <h2 className="text-xl font-bold text-zinc-100">Who uses a Wingdings image decoder?</h2>
+          <p className="mt-3 text-sm leading-relaxed text-zinc-400">
+            Gamers decoding Gaster screenshots are the loudest group, but they are not alone.
+            Teachers turn symbol worksheets back into answer keys. Students decode puzzle
+            handouts and secret-message assignments. Friends read symbol notes sent as images
+            precisely because images cannot be copy-pasted into a translator. Designers and
+            archivists recover text from old documents where Wingdings was used as decoration
+            and the original file is long gone. Anyone holding a picture of symbols and no
+            chart is the audience — which is why the tool asks for no account and uploads
+            nothing.
+          </p>
+        </section>
+
+        <section className="mt-14 rounded-2xl border border-zinc-800 bg-zinc-900 p-6 shadow-sm">
+          <h2 className="text-xl font-bold text-zinc-100">Image formats, size and quality</h2>
+          <p className="mt-3 text-sm leading-relaxed text-zinc-400">
+            PNG, JPG and WebP images all work, by upload, drag and drop, or paste. PNG
+            screenshots are ideal because their edges stay perfectly sharp; JPG photos are fine
+            at normal quality, but heavily compressed images smear symbol edges and cost
+            accuracy. As a rule of thumb, if you can read the symbols clearly when you zoom in,
+            the decoder can too — and if the picture looks fuzzy to you, it looks fuzzy to the
+            matcher as well. When in doubt, capture bigger: resolution is free, and it is the
+            cheapest accuracy upgrade there is.
           </p>
         </section>
 

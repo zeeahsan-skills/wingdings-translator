@@ -114,6 +114,36 @@ export default function HowToWritePage() {
           </p>
         </section>
 
+        <section aria-label="Writing Wingdings in documents" className="rounded-2xl border border-zinc-800 bg-zinc-900 p-6 shadow-sm">
+          <h2 className="text-xl font-bold text-zinc-100">Writing Wingdings in documents and slides</h2>
+          <p className="mt-3 text-sm leading-relaxed text-zinc-400">
+            In Word, Excel and PowerPoint the font method is exact: type normally, select the
+            text, choose Wingdings, Wingdings 2, Wingdings 3 or Webdings from the font menu.
+            Two cautions. First, the document only displays correctly where those fonts exist —
+            send it to a machine without them and your symbols may fall back to plain letters.
+            Second, screen readers and search engines see the underlying letters, not the
+            pictures, so never put essential information only in symbol form. For anything you
+            share widely, pasted Unicode symbols from the translator — or a PNG image of the
+            result — travel far more safely.
+          </p>
+        </section>
+
+        <section aria-label="Writing Wingdings on social media" className="rounded-2xl border border-zinc-800 bg-zinc-900 p-6 shadow-sm">
+          <h2 className="text-xl font-bold text-zinc-100">Wingdings in bios, usernames and posts</h2>
+          <p className="mt-3 text-sm leading-relaxed text-zinc-400">
+            Social platforms do not let you change fonts, so copy-paste is the only route:
+            convert your text in the translator, copy the symbols, and paste them into your
+            bio, display name or post. Expect some symbols to render as colour emoji on phones
+            and plain dingbats on desktop — the characters are identical, only the drawing
+            differs. Short strings survive best; a whole paragraph of symbols invites the
+            reader to decode it, which may be exactly what you want. Link the{" "}
+            <Link href="/wingdings-alphabet-chart/" className="font-semibold text-indigo-400 hover:underline">
+              chart
+            </Link>{" "}
+            if you want to be solved, and do not if you do not.
+          </p>
+        </section>
+
         <PageFaq items={FAQS} />
       </div>
     </div>
