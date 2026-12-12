@@ -2,6 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import VariantTool from "@/components/VariantTool";
 import PageFaq from "@/components/PageFaq";
+import RelatedLinks from "@/components/RelatedLinks";
 import { pageOpenGraph } from "@/lib/site";
 import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
 import WebAppJsonLd from "@/components/WebAppJsonLd";
@@ -136,6 +137,14 @@ WHAT DO YOU TWO THINK?`}
       </section>
 
       <div className="mt-14">
+        <RelatedLinks
+          links={[
+            { href: "/", label: "Wingdings Translator", desc: "The full Wingdings 1 converter and decoder." },
+            { href: "/wingdings-image-translator/", label: "Wingdings Image Translator", desc: "Decode a screenshot of Gaster's lines from an image." },
+            { href: "/wingdings-alphabet-chart/", label: "Wingdings Alphabet Chart", desc: "Every symbol A-Z with click-to-copy." },
+            { href: "/how-to-speak-wingdings/", label: "How to Speak Wingdings", desc: "What the hands, flags and faces actually mean." },
+          ]}
+        />
         <PageFaq items={FAQS} />
       </div>
     </div>

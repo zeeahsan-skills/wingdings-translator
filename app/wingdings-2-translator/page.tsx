@@ -4,6 +4,7 @@ import VariantTool from "@/components/VariantTool";
 import AnimatedTitle from "@/components/AnimatedTitle";
 import SymbolReference from "@/components/SymbolReference";
 import PageFaq from "@/components/PageFaq";
+import RelatedLinks from "@/components/RelatedLinks";
 import { pageOpenGraph } from "@/lib/site";
 import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
 import WebAppJsonLd from "@/components/WebAppJsonLd";
@@ -131,6 +132,14 @@ export default function Wingdings2Page() {
       </section>
 
       <div className="mt-14">
+        <RelatedLinks
+          links={[
+            { href: "/gaster-translator/", label: "Gaster Translator", desc: "Decode Gaster's Wingdings lines." },
+            { href: "/how-to-write-in-wingdings/", label: "How to Write in Wingdings", desc: "Write in any symbol font, step by step." },
+            { href: "/how-to-speak-wingdings/", label: "How to Speak Wingdings", desc: "Read symbols like a native." },
+            { href: "/webdings-vs-wingdings/", label: "Webdings vs Wingdings", desc: "Which font is which, explained." },
+          ]}
+        />
         <PageFaq items={FAQS} />
       </div>
 
