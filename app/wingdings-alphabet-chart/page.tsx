@@ -37,6 +37,14 @@ const FAQS = [
     q: "What is a Wingding chart?",
     a: "A wingding chart (also written Wingdings chart) is the complete map of every Wingdings symbol to the keyboard key that produces it. The chart above is a full, searchable wingding chart covering Wingdings 1, 2 and 3 plus Webdings — click any card to copy its symbol.",
   },
+  {
+    q: "What is the Wingdings font?",
+    a: "The Wingdings font is a Microsoft symbol font from 1990 in which every keyboard key produces a small picture — hands, flags, stars and zodiac signs — instead of a letter. This page is its complete character map: every glyph with the key that types it and a copyable Unicode version, across Wingdings 1, 2, 3 and Webdings.",
+  },
+  {
+    q: "Do I need to download the Wingdings font?",
+    a: "No. The symbols on this chart are Unicode characters, so you can click to copy and paste them anywhere without installing anything. The Wingdings generator also creates Wingdings text in your browser. You only need the actual font if you want to type with it inside Word or another desktop app.",
+  },
 ];
 
 export default function AlphabetChartPage() {
@@ -162,6 +170,57 @@ export default function AlphabetChartPage() {
             Webdings vs Wingdings guide
           </Link>{" "}
           explains the family in full.
+        </p>
+      </section>
+
+      <section className="mt-14 rounded-2xl border border-zinc-800 bg-zinc-900 p-6 shadow-sm">
+        <h2 className="text-xl font-bold text-zinc-100">The Wingdings font</h2>
+        <p className="mt-3 text-sm leading-relaxed text-zinc-400">
+          Wingdings is a symbol font Microsoft shipped with Windows in 1990, built from the
+          Lucida Icons, Arrows and Stars sets. Instead of letters, every key on the keyboard
+          produces a small picture: pointing hands, flags, stars, zodiac signs, office objects
+          and decorative marks. There is no alphabet in the usual sense — the Wingdings font
+          maps each character code to a glyph, so typing the letter A in Wingdings shows a
+          folder icon, B shows a document, and so on through the whole keyboard. This chart is
+          the complete Wingdings font character map: every glyph in the font, listed with the
+          key that produces it and the Unicode symbol you can copy.
+        </p>
+        <p className="mt-3 text-sm leading-relaxed text-zinc-400">
+          The Wingdings font family grew over the years. The original Wingdings (sometimes
+          called Wingdings 1) is the classic set on this page.{" "}
+          <Link href="/wingdings-2-translator/" className="font-semibold text-indigo-400 hover:underline">
+            Wingdings 2
+          </Link>{" "}
+          added hand gestures, stationery icons and circled numbers;{" "}
+          <Link href="/wingdings-3-translator/" className="font-semibold text-indigo-400 hover:underline">
+            Wingdings 3
+          </Link>{" "}
+          is mostly arrows and keyboard keys; and{" "}
+          <Link href="/webdings-translator/" className="font-semibold text-indigo-400 hover:underline">
+            Webdings
+          </Link>{" "}
+          is the related pictogram font of transport, buildings and media controls. Each font
+          has its own mapping, so a message written in one must be read with the same font —
+          the filter above switches this chart between all four.
+        </p>
+        <p className="mt-3 text-sm leading-relaxed text-zinc-400">
+          You do not need the Wingdings font installed to use these symbols. Every glyph on
+          this chart is also a Unicode character, so clicking a symbol copies a version that
+          pastes into chats, bios and documents on any device. If you want to type in the
+          Wingdings font yourself — in Word, Google Docs or a chat app — the{" "}
+          <Link href="/how-to-write-in-wingdings/" className="font-semibold text-indigo-400 hover:underline">
+            how to write in Wingdings guide
+          </Link>{" "}
+          covers each app step by step, and the{" "}
+          <Link href="/wingdings-generator/" className="font-semibold text-indigo-400 hover:underline">
+            Wingdings generator
+          </Link>{" "}
+          turns typed text into Wingdings symbols instantly, no font required. For what the
+          hands, flags and faces mean, see{" "}
+          <Link href="/how-to-speak-wingdings/" className="font-semibold text-indigo-400 hover:underline">
+            how to speak Wingdings
+          </Link>
+          .
         </p>
       </section>
 
