@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Script from "next/script";
 import { Geist, Geist_Mono, Space_Grotesk, Fraunces } from "next/font/google";
 import Header from "@/components/Header";
 import Footer from "@/components/Footer";
@@ -52,6 +53,10 @@ export default function RootLayout({ children }: LayoutProps<"/">) {
         }}
       />
       <body className="flex min-h-full flex-col bg-black text-zinc-100">
+        <Script src="https://www.googletagmanager.com/gtag/js?id=G-8SNE4RW21M" strategy="afterInteractive" />
+        <Script id="google-analytics" strategy="afterInteractive">
+          {`window.dataLayer = window.dataLayer || [];function gtag(){dataLayer.push(arguments);}gtag('js', new Date());gtag('config', 'G-8SNE4RW21M');`}
+        </Script>
         <a href="#main-content" className="skip-link">
           Skip to content
         </a>
