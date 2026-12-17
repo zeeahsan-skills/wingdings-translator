@@ -7,10 +7,10 @@ import { decodeText } from "@/lib/translate";
 import type { VariantId } from "@/lib/wingdings-maps";
 
 /** Translator + inspector bound to one font variant (for dedicated converter pages). */
-export default function VariantTool({ defaultVariant }: { defaultVariant: VariantId }) {
+export default function VariantTool({ defaultVariant, defaultDirection = "encode" }: { defaultVariant: VariantId; defaultDirection?: TranslatorDirection }) {
   const [text, setText] = useState("Hello World!");
   const [variant, setVariant] = useState<VariantId>(defaultVariant);
-  const [direction, setDirection] = useState<TranslatorDirection>("encode");
+  const [direction, setDirection] = useState<TranslatorDirection>(defaultDirection);
 
   // In decode mode the meaningful text to inspect is the decoded English,
   // not the pasted symbols.
