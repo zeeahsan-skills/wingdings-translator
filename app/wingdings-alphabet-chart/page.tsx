@@ -9,7 +9,7 @@ import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
 import WebAppJsonLd from "@/components/WebAppJsonLd";
 
 export const metadata: Metadata = {
-  title: "Wingdings Chart & Character Map: Alphabet Symbols",
+  title: "Wingdings Chart — Free Alphabet & Character Map",
   description:
     "Browse every Wingdings 1, 2, 3 and Webdings symbol in one searchable chart. Click any symbol to copy it, with its keyboard key and Unicode value.",
   alternates: { canonical: "/wingdings-alphabet-chart" },

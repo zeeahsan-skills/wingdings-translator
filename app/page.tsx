@@ -14,8 +14,8 @@ import WebAppJsonLd from "@/components/WebAppJsonLd";
 import { SITE_NAME } from "@/lib/site";
 
 export const metadata: Metadata = {
-  title: `${SITE_NAME} — Convert & Decode Symbols Online`,
-  description: "Free Wingdings translator to convert English to Wingdings symbols and decode Wingdings back to English. Supports Wingdings 1, 2, 3 and Webdings. No sign-up.",
+  title: `${SITE_NAME} — Convert & Decode Symbols Free`,
+  description: "Free Wingdings translator: convert English to Wingdings symbols and decode Wingdings back to English instantly. Wingdings 1, 2, 3 & Webdings — try it free, no sign-up.",
 };
 
 export default function Home() {
@@ -234,6 +234,10 @@ export default function Home() {
         <nav aria-label="More translators" className="bento-card rounded-3xl border border-zinc-800 bg-zinc-900/70 p-6 shadow-sm backdrop-blur sm:p-8">
           <h2 className="font-display text-xl font-bold text-zinc-100">More Wingdings tools</h2>
           <ul className="mt-3 grid gap-2 text-sm sm:grid-cols-2">
+            <li><Link href="/english-to-wingdings/" className="font-semibold text-indigo-400 hover:underline">English to Wingdings translator</Link><span className="text-zinc-400"> — convert text into symbols</span></li>
+            <li><Link href="/wingdings-to-english/" className="font-semibold text-indigo-400 hover:underline">Wingdings to English translator</Link><span className="text-zinc-400"> — decode symbols back to text</span></li>
+            <li><Link href="/tools/" className="font-semibold text-indigo-400 hover:underline">All Wingdings tools</Link><span className="text-zinc-400"> — every converter and chart in one place</span></li>
+            <li><Link href="/blog/what-is-wingdings/" className="font-semibold text-indigo-400 hover:underline">What is Wingdings?</Link><span className="text-zinc-400"> — the symbol font explained</span></li>
             <li><Link href="/wingdings-image-translator/" className="font-semibold text-indigo-400 hover:underline">Wingdings image translator</Link><span className="text-zinc-400"> — decode symbols from a screenshot or photo</span></li>
             <li><Link href="/gaster-translator/" className="font-semibold text-indigo-400 hover:underline">Gaster translator</Link><span className="text-zinc-400"> — decode W. D. Gaster&apos;s Undertale messages</span></li>
             <li><Link href="/wingdings-alphabet-chart/" className="font-semibold text-indigo-400 hover:underline">Wingdings alphabet chart</Link><span className="text-zinc-400"> — searchable symbols, click to copy</span></li>
