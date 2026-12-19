@@ -9,7 +9,7 @@ import WebAppJsonLd from "@/components/WebAppJsonLd";
 import AnimatedTitle from "@/components/AnimatedTitle";
 
 export const metadata: Metadata = {
-  title: "Gaster Translator — Undertale",
+  title: "Gaster Translator — Decode Undertale Wingdings Free",
   description:
     "Translate W. D. Gaster's Undertale dialogue with this free Gaster translator. Type English to write like Gaster — instant, no sign-up.",
   alternates: { canonical: "/gaster-translator" },
