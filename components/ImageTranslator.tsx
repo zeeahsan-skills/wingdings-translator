@@ -5,6 +5,7 @@ import Link from "next/link";
 import { getVariant, type VariantId } from "@/lib/wingdings-maps";
 import { copyText } from "@/lib/clipboard";
 import { playClick, playConfirm, playSelect } from "@/lib/sound";
+import { trackEvent } from "@/lib/analytics";
 
 /* ------------------------------------------------------------------ */
 /*  Wingdings image decoder — 100% client-side.                        */
@@ -522,6 +523,7 @@ export default function ImageTranslator() {
     try {
       const outcome = await decodeImage(file, v);
       if (outcome.glyphCount === 0) {
+        trackEvent("image_decode", { tool: "image_translator", variant: v, result: "failure" });
         setStatus("error");
         setErrorMsg(
           "No symbols were found in that image. Try a clearer screenshot with dark symbols on a plain, light background."
@@ -529,10 +531,12 @@ export default function ImageTranslator() {
         setStats(null);
         return;
       }
+      trackEvent("image_decode", { tool: "image_translator", variant: v, result: "success" });
       setResult(outcome.text);
       setStats({ glyphs: outcome.glyphCount, uncertain: outcome.uncertain });
       setStatus("done");
     } catch (err) {
+      trackEvent("image_decode", { tool: "image_translator", variant: v, result: "failure" });
       setStatus("error");
       setErrorMsg(err instanceof Error ? err.message : "Decoding failed. Please try another image.");
       setStats(null);
@@ -546,6 +550,7 @@ export default function ImageTranslator() {
         setErrorMsg("That file is not an image. Please choose a PNG, JPG or WEBP picture.");
         return;
       }
+      trackEvent("image_upload", { tool: "image_translator", variant });
       const blob = file as Blob;
       fileRef.current = file instanceof File ? file : null;
       setPreviewUrl((old) => {
@@ -583,6 +588,7 @@ export default function ImageTranslator() {
   };
 
   const onCopy = async () => {
+    trackEvent("copy_click", { tool: "image_translator", output: "decoded_text" });
     if (await copyText(result)) {
       playConfirm();
       setCopied(true);
@@ -592,6 +598,7 @@ export default function ImageTranslator() {
 
   const onClear = () => {
     playClick();
+    trackEvent("clear_click", { tool: "image_translator" });
     fileRef.current = null;
     setPreviewUrl((old) => {
       if (old) URL.revokeObjectURL(old);

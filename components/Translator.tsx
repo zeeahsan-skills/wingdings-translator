@@ -5,6 +5,7 @@ import { VARIANTS, type VariantId } from "@/lib/wingdings-maps";
 import { decodeText, encodeText } from "@/lib/translate";
 import { copyText } from "@/lib/clipboard";
 import { playClick, playConfirm, playSelect } from "@/lib/sound";
+import { trackEvent } from "@/lib/analytics";
 
 export type TranslatorDirection = "encode" | "decode";
 
@@ -66,6 +67,7 @@ function MorphingOutput({ output }: { output: string }) {
 
 export default function Translator({ text, setText, variant, setVariant, onDirectionChange }: Props) {
   const [copied, setCopied] = useState(false);
+  const inputTracked = useRef(false);
   const [direction, setDirection] = useState<TranslatorDirection>("encode");
   const decoding = direction === "decode";
 
@@ -84,6 +86,7 @@ export default function Translator({ text, setText, variant, setVariant, onDirec
   function handleSwap() {
     playClick();
     const next: TranslatorDirection = decoding ? "encode" : "decode";
+    trackEvent("direction_swap", { tool: variant, direction: next });
     setDirection(next);
     onDirectionChange?.(next);
     setText(output);
@@ -91,6 +94,7 @@ export default function Translator({ text, setText, variant, setVariant, onDirec
   }
 
   async function handleCopy() {
+    trackEvent("copy_click", { tool: variant, direction, output: decoding ? "text" : "symbols" });
     const ok = await copyText(output);
     if (ok) {
       playConfirm();
@@ -199,7 +203,13 @@ export default function Translator({ text, setText, variant, setVariant, onDirec
               <textarea
                 id="translator-input"
                 value={text}
-                onChange={(e) => setText(e.target.value)}
+                onChange={(e) => {
+                  if (!inputTracked.current) {
+                    inputTracked.current = true;
+                    trackEvent("tool_input", { tool: variant, direction });
+                  }
+                  setText(e.target.value);
+                }}
                 rows={6}
                 placeholder={decoding ? `Paste ${activeVariant.label} symbols here — watch them become English…` : "Type English here — watch it become symbols…"}
                 className="mt-2.5 w-full resize-y rounded-2xl border border-zinc-800 bg-black/60 p-4 text-base leading-relaxed text-zinc-100 placeholder:text-zinc-400 focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-500/30"
@@ -274,7 +284,7 @@ export default function Translator({ text, setText, variant, setVariant, onDirec
                 </button>
                 <button
                   type="button"
-                  onClick={() => { playClick(); setText(""); }}
+                  onClick={() => { playClick(); trackEvent("clear_click", { tool: variant, direction }); setText(""); }}
                   disabled={!text}
                   className="rounded-xl border border-zinc-800 px-4 py-2.5 text-sm font-semibold text-zinc-400 transition hover:border-zinc-600 hover:text-zinc-200 disabled:cursor-not-allowed disabled:opacity-40"
                 >
