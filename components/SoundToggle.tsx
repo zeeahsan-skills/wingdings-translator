@@ -2,6 +2,7 @@
 
 import { useSyncExternalStore } from "react";
 import { isSoundEnabled, playClick, setSoundEnabled, subscribeSound } from "@/lib/sound";
+import { trackEvent } from "@/lib/analytics";
 
 /**
  * Speaker switch for the optional UI sounds. The sound module is an external
@@ -14,6 +15,7 @@ export default function SoundToggle() {
 
   function toggle() {
     const next = !on;
+    trackEvent("sound_toggle", { state: next ? "on" : "off" });
     setSoundEnabled(next);
     if (next) playClick(); // let the visitor hear what they just turned on
   }

@@ -4,6 +4,7 @@ import { useMemo, useState } from "react";
 import { ALL_TAGGED, VARIANTS, type VariantId } from "@/lib/wingdings-maps";
 import { copyText } from "@/lib/clipboard";
 import { playConfirm, playSelect } from "@/lib/sound";
+import { trackEvent } from "@/lib/analytics";
 
 type Filter = VariantId | "all";
 
@@ -105,7 +106,7 @@ export default function SymbolReference({ defaultFilter = "all" }: { defaultFilt
                 <li key={key}>
                   <button
                     type="button"
-                    onClick={() => handleCopy(key, e.symbol)}
+                    onClick={() => { trackEvent("symbol_click", { symbol_name: e.name, variant: e.variantId, key: e.char }); handleCopy(key, e.symbol); }}
                     className={`flex h-full w-full flex-col items-center gap-1 rounded-xl border p-3 text-center transition ${
                       copied
                         ? "border-emerald-700 bg-emerald-950"
