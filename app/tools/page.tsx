@@ -4,6 +4,7 @@ import AnimatedTitle from "@/components/AnimatedTitle";
 import RelatedLinks from "@/components/RelatedLinks";
 import { pageOpenGraph } from "@/lib/site";
 import BreadcrumbJsonLd from "@/components/BreadcrumbJsonLd";
+import PageFaq from "@/components/PageFaq";
 
 export const metadata: Metadata = {
   title: "Wingdings Tools — All Free Translators and Charts",
@@ -61,6 +62,32 @@ export default function ToolsPage() {
           </article>
         ))}
       </section>
+
+      <section aria-label="How to use these tools" className="mt-12">
+        <h2 className="text-2xl font-bold tracking-tight text-zinc-100">How to use these Wingdings tools</h2>
+        <ol className="mt-4 grid gap-4 sm:grid-cols-3">
+          {[
+            { step: "1. Pick a tool", text: "Choose the translator, generator, chart or image decoder that matches what you want to do." },
+            { step: "2. Type or paste", text: "Enter English text to turn it into symbols, or paste Wingdings symbols to read them back. Conversion happens live as you type." },
+            { step: "3. Copy and paste", text: "Copy the result with one click and paste it anywhere — messages, documents, usernames or social posts." },
+          ].map((s) => (
+            <li key={s.step} className="rounded-2xl border border-zinc-800 bg-zinc-900 p-5">
+              <h3 className="font-bold text-zinc-100">{s.step}</h3>
+              <p className="mt-1.5 text-sm leading-relaxed text-zinc-400">{s.text}</p>
+            </li>
+          ))}
+        </ol>
+      </section>
+
+      <div className="mt-12">
+        <PageFaq items={[
+          { q: "Are all of these Wingdings tools free?", a: "Yes. Every tool on this page is free, with no sign-up and no limits. They all run in your browser, so your text and images are never uploaded to a server." },
+          { q: "Which tool should I use to decode a Wingdings message?", a: "If you can copy the symbols as text, paste them into the Wingdings to English translator. If the symbols are inside a screenshot or photo, use the Wingdings Image Translator instead." },
+          { q: "What is the difference between Wingdings, Wingdings 2, Wingdings 3 and Webdings?", a: "They are four different Microsoft symbol fonts. Wingdings 1 has hands, stars and office symbols; Wingdings 2 adds stationery and circled numbers; Wingdings 3 is mostly arrows and keyboard keys; Webdings has transport, buildings and media pictograms. Each has its own translator above." },
+          { q: "Can I copy a single symbol instead of converting text?", a: "Yes. Open the Wingdings Alphabet Chart or the Wingdings Chart, search by name (for example \u201carrow\u201d or \u201ccheck\u201d), and click any symbol card to copy it. You can also save favorites with the star button." },
+          { q: "Will the symbols show correctly on phones and social media?", a: "The tools output standard Unicode symbols, which most modern phones and platforms display. A few symbols may render as emoji on some devices; if exact appearance matters, download the result as a PNG image from the translator." },
+        ]} />
+      </div>
 
       <RelatedLinks
         links={[

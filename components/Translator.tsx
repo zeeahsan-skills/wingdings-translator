@@ -231,7 +231,9 @@ export default function Translator({ text, setText, variant, setVariant, onDirec
                 })}
               </div>
               <p className="mt-1.5 text-xs text-zinc-400" aria-live="polite">
-                {text.length} character{text.length === 1 ? "" : "s"} · converts live as you type
+                {Array.from(text).length} character{Array.from(text).length === 1 ? "" : "s"}
+                {" · "}{text.trim() ? text.trim().split(/\s+/).length : 0} word{text.trim() && text.trim().split(/\s+/).length === 1 ? "" : "s"}
+                {" · "}converts live as you type
               </p>
             </div>
 
